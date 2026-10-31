@@ -10,23 +10,26 @@ A Next.js 16 + React 19 + vanilla-CSS starter from Internet Development Studio. 
 
 ## Run / build
 
-- `npm install`
+Requires Node.js `>=22` (see `engines` in `package.json`).
+
+- `npm install` — `package-lock.json` is gitignored, so `npm ci` does not work on a fresh clone
 - `npm run dev` — Next dev server on port `10000`
 - `npm run build` — production build (TypeScript build errors are NOT ignored; see `next.config.ts`)
 - `npm run start` — production server on port `10000`
 - `npm run format` — Prettier write across `**/*.{tsx,ts,js,css,json,md}`
 - `npm run format:check` — Prettier check (reports unformatted files without writing)
 
-There is no test runner and no linter configured. The only build-time gate is `next build` (which typechecks). Don't add a test runner or ESLint config without being asked.
+There is no test runner and no linter configured. The only build-time gate is `next build`, which typechecks the whole `tsconfig.json` project with the local TypeScript 7 `tsc` CLI. TypeScript 7 has no JavaScript compiler API, so tools that need it (`ts-node`, language-service plugins such as the `next` entry in `tsconfig.json`) do not run against it. Don't add a test runner or ESLint config without being asked.
+
+Version-matched Next.js docs ship in `node_modules/next/dist/docs/`; prefer them over remembered APIs. `agentRules: false` in `next.config.ts` keeps `next dev` from rewriting this file.
 
 ## Top-level layout
 
 ```
-app/                    Minimal app-router scaffolding (head, layout, manifest, robots, sitemap)
+app/                    Minimal app-router scaffolding (the `/` landing page, head, layout, manifest, robots, sitemap)
 pages/                  Pages router — this is where routes live (pages/_app.tsx, pages/examples/**)
 pages/api/              API routes (currently `index.ts`, `aes.ts`)
 pages/examples/         Live demo gallery for every component (animations, components, empty, features, fonts, system)
-components/             App-level shell (DefaultLayout, Page, Providers, DefaultMetaTags, logos)
 elements/               TIER 1 — atoms. Files import zero other in-repo components.
 elements/icons/         Inline SVG icons (currentColor, props-spread). Includes social/.
 elements/type/          Typography (H1..H5, Lead, P, Title, Text, SubText, …) + form typography
@@ -96,7 +99,7 @@ Use `./Foo` and `./Foo.module.css` for siblings inside the same folder (CSS Modu
 ## Routing model
 
 - The active router is the **Pages Router** (`pages/_app.tsx`, `pages/_document.tsx`, `pages/examples/**`). New routes go under `pages/`.
-- `app/` exists for metadata/manifest/sitemap/robots only. Don't migrate routes into it unless explicitly asked.
+- `app/` holds the `/` landing page (`app/page.tsx`) plus metadata/manifest/sitemap/robots. Don't migrate routes into it unless explicitly asked.
 - `pages/_app.tsx` imports `global.css` and `animations.css` and wraps everything in `<Providers>` (which wraps `<ModalProvider>`).
 - `pages/_document.tsx` ships with `<body className="theme-light">` — the theme is set on `body`.
 - Most example pages export `getServerSideProps` even when no data is fetched. Match this convention.
@@ -199,7 +202,7 @@ Read several files in the relevant tier before adding one. The patterns are:
 
 Two systems coexist:
 
-1. **Global keyframes** in `animations.css`: `blur, fade, slideDown, slideUp, slideRight, slideLeft`. All five share the 0%/25%/75%/100% timing — they enter, hold, exit. Reference them by name from any module CSS: `animation: fade 4s linear infinite;`.
+1. **Global keyframes** in `animations.css`: `blur, fade, slideDown, slideUp, slideRight, slideLeft`. All six share the 0%/25%/75%/100% timing — they enter, hold, exit. Reference them by name from any module CSS: `animation: fade 4s linear infinite;`.
 2. **React-driven motion**: `TextSwapper` (rotating phrases) lives at `@elements/motion/TextSwapper` (Tier 1, no deps). `BlockFade` (cross-fade between children keyed by index) and `FadeManager` (timed cycle) live at `@components/BlockFade` and `@components/FadeManager` (Tier 2). Use these when you need orchestration; use the keyframes when CSS suffices.
 
 ## Modal system

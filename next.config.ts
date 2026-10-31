@@ -1,4 +1,5 @@
 const nextConfig = {
+  agentRules: false,
   devIndicators: false,
   typescript: {
     ignoreBuildErrors: false,

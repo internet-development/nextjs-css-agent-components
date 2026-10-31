@@ -105,7 +105,7 @@ The reset block in `global.css` (the giant comma-separated selector list ending 
 
 ### 5. The global animations (only if needed)
 
-If the exported component (or its CSS) references `animation: blur ...`, `fade`, `slideUp`, `slideDown`, `slideLeft`, or `slideRight`, copy the matching `@keyframes` block from `animations.css` into the target's globals. All five share the 0% / 25% / 75% / 100% timing — preserve the keyframe percentages exactly.
+If the exported component (or its CSS) references `animation: blur ...`, `fade`, `slideUp`, `slideDown`, `slideLeft`, or `slideRight`, copy the matching `@keyframes` block from `animations.css` into the target's globals. All six share the 0% / 25% / 75% / 100% timing — preserve the keyframe percentages exactly.
 
 ### 6. Helpers from `common/utilities.ts`
 

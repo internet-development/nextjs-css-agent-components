@@ -32,6 +32,8 @@ That's the full loop. Both skills are plain markdown — read them top-to-bottom
 
 ### Setup
 
+Requires [Node.js](https://nodejs.org) 22 or newer.
+
 ```sh
 npm install
 npm run dev

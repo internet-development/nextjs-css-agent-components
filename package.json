@@ -5,7 +5,7 @@
     "node": ">=22"
   },
   "license": "MIT",
-  "version": "2.0.4",
+  "version": "2.0.6",
   "scripts": {
     "dev": "next -p 10000",
     "build": "next build",
@@ -15,16 +15,16 @@
   },
   "dependencies": {
     "d3": "^7.9.0",
-    "next": "^16.2.6",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "next": "^16.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "prettier": "^3.8.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.9.10",
     "ts-node": "^10.9.2",
-    "typescript": "^6.0.2"
+    "typescript": "^7.0.2"
   }
 }
