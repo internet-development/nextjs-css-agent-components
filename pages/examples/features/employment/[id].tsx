@@ -32,8 +32,11 @@ function ExampleEmploymentDocument(props) {
     location: props.data.manager_location,
   };
 
+  const customLegalAuthorization = typeof props.data.custom_legal_authorization === 'string' ? props.data.custom_legal_authorization.trim() : '';
+
   const state = {
     consultant: props.data.is_consultant,
+    customLegalAuthorization: props.data.has_custom_legal_authorization ? customLegalAuthorization : '',
   };
 
   const roleLabel = state.consultant ? 'Consultant' : 'Employee';
@@ -162,11 +165,15 @@ function ExampleEmploymentDocument(props) {
         </Text>
 
         <Title style={{ marginTop: 48 }}>7. Legal Authorization</Title>
-        <Text style={{ marginTop: 16, whiteSpace: 'pre-wrap' }}>
-          The {roleLabel} represents and warrants that they are fully authorized to work in the United States of America and can provide proof of such authorization through
-          appropriate legal documentation upon request. The {roleLabel} agrees to furnish such documentation to the Company as required for compliance with federal and state
-          employment laws. The Company will retain copies of this documentation for its legal records in accordance with applicable laws and regulations.
-        </Text>
+        {state.customLegalAuthorization ? (
+          <Text style={{ marginTop: 16, whiteSpace: 'pre-wrap' }}>{state.customLegalAuthorization}</Text>
+        ) : (
+          <Text style={{ marginTop: 16, whiteSpace: 'pre-wrap' }}>
+            The {roleLabel} represents and warrants that they are fully authorized to work in the United States of America and can provide proof of such authorization through
+            appropriate legal documentation upon request. The {roleLabel} agrees to furnish such documentation to the Company as required for compliance with federal and state
+            employment laws. The Company will retain copies of this documentation for its legal records in accordance with applicable laws and regulations.
+          </Text>
+        )}
 
         <Title style={{ marginTop: 48 }}>8. Termination</Title>
         <Text style={{ marginTop: 16, whiteSpace: 'pre-wrap' }}>

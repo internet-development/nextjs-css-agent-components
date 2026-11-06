@@ -229,6 +229,10 @@ Inventory: `noop`, `pluralize`, `getOrdinalNumber`, `getDomainFromEmailWithoutAn
 
 `common/hooks.ts` exposes `useDebouncedCallback(ms, fn, deps)`. `common/constants.ts` holds `API` (defaults to `https://api.internet.dev/api`), the `TEMPLATE_EXAMPLES_*` arrays that drive the gallery, and tier/payment constants.
 
+## Document editors
+
+The editors under `pages/examples/features/` (`employment`, `invoices`, `event-proposal`, `statement-of-work`) store every form value as a top-level key in the document's jsonb `data` field. Each `index.tsx` seeds an `updates` object from `each.data` (with `|| ''`-style defaults) when a document is selected and saves it with `Queries.onUpdateDocumentById`. `/api/documents/update` shallow-merges those keys into the stored `data` (see the [API reference](https://api.internet.dev/SKILL.md)), so a new field needs no migration: add it to the `updates` seed and the form, then read it from `props.data` in the matching `[id].tsx` view with a fallback for documents saved before the field existed.
+
 ## When you add a new component
 
 1. **Determine the tier first**, then the sub-bucket:

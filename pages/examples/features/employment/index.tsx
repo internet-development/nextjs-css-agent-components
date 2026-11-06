@@ -119,6 +119,8 @@ function ExampleEmploymentDocuments(props) {
                 manager_location_corporation: each.data.manager_location_corporation || '',
                 manager_location: each.data.manager_location || '',
                 is_consultant: each.data.is_consultant || '',
+                has_custom_legal_authorization: each.data.has_custom_legal_authorization || false,
+                custom_legal_authorization: each.data.custom_legal_authorization || '',
               });
             }}
             onDelete={async () => {
@@ -264,6 +266,34 @@ function ExampleEmploymentDocuments(props) {
               style={{ marginTop: 8 }}
               value={updates.employee_responsibilities}
             />
+            <Checkbox
+              name="has_custom_legal_authorization"
+              onChange={(e) => {
+                setUpdates({ ...updates, [e.target.name]: e.target.checked });
+              }}
+              value={updates.has_custom_legal_authorization}
+              style={{ marginTop: 16 }}
+            >
+              Custom Legal Authorization. Replaces the standard work authorization terms in section 7 of the agreement.
+            </Checkbox>
+            {updates.has_custom_legal_authorization ? (
+              <>
+                <InputLabel htmlFor="custom_legal_authorization" style={{ marginTop: 16 }}>
+                  Custom legal authorization
+                </InputLabel>
+                <TextArea
+                  autoComplete="off"
+                  id="custom_legal_authorization"
+                  name="custom_legal_authorization"
+                  onChange={(e) => {
+                    setUpdates({ ...updates, [e.target.name]: e.target.value });
+                  }}
+                  placeholder="Leave empty to keep the standard legal authorization terms."
+                  style={{ marginTop: 8 }}
+                  value={updates.custom_legal_authorization}
+                />
+              </>
+            ) : null}
 
             <InputLabel style={{ marginTop: 64 }}>Manager title</InputLabel>
             <Input
