@@ -4,13 +4,12 @@ import * as React from 'react';
 
 import Button from '@components/Button';
 
-import { H1, H2, H3, H4, Lead, SubLead, P, Title, Text, SubTitle, SubText, UnitLabel } from '@elements/type';
-import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+import { H2, H3, Lead, SubLead, Title } from '@elements/type';
+
+const NAME = `Terminal Graph`;
+const LINK = `https://terminalgraph.com`;
 
 export default function DemoApplicationSite(props) {
-  const name = `Terminal Graph`;
-  const link = `https://terminalgraph.com`;
-
   return (
     <>
       <div className={styles.row}>
@@ -23,14 +22,14 @@ export default function DemoApplicationSite(props) {
               <H2>Be simple, be direct</H2>
               <Lead style={{ marginTop: `0.5rem` }}>
                 <strong>
-                  <a href={link} target="_blank">
-                    {name}
+                  <a href={LINK} target="_blank">
+                    {NAME}
                   </a>
                 </strong>{' '}
                 is the only clear and valuable product in the world today.
               </Lead>
               <div className={styles.actionsWeb} style={{ marginTop: 24 }}>
-                <Button href={link} target="_blank" style={{ fontSize: '20px' }}>
+                <Button href={LINK} target="_blank" style={{ fontSize: '20px' }}>
                   Get for macOS
                 </Button>
                 <Title style={{ margin: 24 }}>More platforms</Title>
@@ -39,7 +38,7 @@ export default function DemoApplicationSite(props) {
           </div>
         </div>
         <div className={styles.actionsMobile} style={{ marginTop: 24 }}>
-          <Button href={link} target="_blank" style={{ width: `100%`, fontSize: '20px' }}>
+          <Button href={LINK} target="_blank" style={{ width: `100%`, fontSize: '20px' }}>
             Get for macOS
           </Button>
           <Title style={{ marginTop: `2rem`, textAlign: 'center' }}>More platforms</Title>
@@ -48,7 +47,7 @@ export default function DemoApplicationSite(props) {
 
       <div className={styles.row}>
         <div className={styles.flexWide}>
-          <img className={styles.image} src="https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/0d239e76-ac71-4837-8b38-bd117e18a8c8.png" />
+          <img alt={`${NAME} application screenshot`} className={styles.image} src="https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/0d239e76-ac71-4837-8b38-bd117e18a8c8.png" />
         </div>
       </div>
 
@@ -57,15 +56,13 @@ export default function DemoApplicationSite(props) {
           <div className={styles.bodyContent}>
             <H3>
               <strong>
-                <a href={link} target="_blank">
-                  {name}
+                <a href={LINK} target="_blank">
+                  {NAME}
                 </a>
               </strong>{' '}
               captures your wildest imagination
             </H3>
-            <SubLead style={{ marginTop: `1rem` }}>
-              From dramatic workflow flexibility to next-generation usability, see what you can do with our most powerful product yet.
-            </SubLead>
+            <SubLead style={{ marginTop: `1rem` }}>From dramatic workflow flexibility to next-generation usability, see what you can do with our most powerful product yet.</SubLead>
           </div>
         </div>
 
@@ -85,9 +82,7 @@ export default function DemoApplicationSite(props) {
         <div className={styles.body}>
           <div className={styles.bodyContent}>
             <H3>Get in on the latest features</H3>
-            <SubLead style={{ marginTop: `1rem` }}>
-              The all-new feature set is a fast way to track your favorite work style. Once you set the one you want, you won't have issue finding more.
-            </SubLead>
+            <SubLead style={{ marginTop: `1rem` }}>The all-new feature set is a fast way to track your favorite work style. Once you set the one you want, you won't have issue finding more.</SubLead>
           </div>
         </div>
 
@@ -156,8 +151,8 @@ export default function DemoApplicationSite(props) {
         <div className={styles.body} style={{ textAlign: 'center' }}>
           <H3 style={{ marginTop: `8rem` }}>It's your chance to try</H3>
           <div style={{ marginTop: `2rem`, marginBottom: `8rem` }}>
-            <Button href={link} target="_blank" style={{ fontSize: '20px' }}>
-              Get {name}
+            <Button href={LINK} target="_blank" style={{ fontSize: '20px' }}>
+              Get {NAME}
             </Button>
           </div>
         </div>

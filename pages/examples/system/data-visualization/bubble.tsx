@@ -1,17 +1,15 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import BubbleChart from '@elements/charts/BubbleChart';
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
-import GridLayout from '@elements/layouts/GridLayout';
 import GroupedBubblesChart from '@elements/charts/GroupedBubblesChart';
 import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   { x: 10, y: 20, value: 30, category: 'Category 1' },
@@ -36,19 +34,12 @@ function ExampleSystemDataVisualizationBubble(props) {
   const paragraphStyle = { marginTop: `1rem`, paddingRight: '2px', maxWidth: 768 };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ bubble"
-      description="A lightweight website template to test our design system with a bubble chart example. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/bubble"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ bubble" description="A lightweight website template to test our design system with a bubble chart example. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/bubble">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="bubble" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Bubble</H2>
-          <P style={paragraphStyle}>
-            Bubble charts are used to display three dimensions of data on a chart. The position of the bubble on the horizontal and vertical axes indicates the values of two data
-            points, and the size of the bubble represents a third.
-          </P>
+          <P style={paragraphStyle}>Bubble charts are used to display three dimensions of data on a chart. The position of the bubble on the horizontal and vertical axes indicates the values of two data points, and the size of the bubble represents a third.</P>
         </div>
 
         <div style={infoStyles}>

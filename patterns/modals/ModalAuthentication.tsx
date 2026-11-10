@@ -5,6 +5,7 @@ import * as React from 'react';
 import * as Utilities from '@common/utilities';
 
 import ActionItem from '@elements/marks/ActionItem';
+import Apple from '@elements/icons/social/Apple';
 import Bluesky from '@elements/icons/social/Bluesky';
 import Button from '@components/Button';
 import Cookies from '@modules/cookies';
@@ -12,9 +13,8 @@ import Google from '@elements/icons/social/Google';
 import Input from '@elements/controls/Input';
 import OutsideElementEvent from '@runtime/detectors/OutsideElementEvent';
 
-import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+import { FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 import { ModalComponent } from '@runtime/modals/ModalContext';
-import Apple from '@elements/icons/social/Apple';
 
 export interface ModalAuthenticationProps {
   active?: string;
@@ -28,6 +28,7 @@ const ModalAuthentication: ModalComponent<ModalAuthenticationProps> = (props) =>
   const [loading, setLoading] = React.useState<boolean>(false);
   const [showHandleInput, setShowHandleInput] = React.useState<boolean>(false);
   const [blueskyHandle, setBlueskyHandle] = React.useState<string>('');
+  const id = React.useId();
 
   if (props.viewer) {
     return (
@@ -63,10 +64,14 @@ const ModalAuthentication: ModalComponent<ModalAuthenticationProps> = (props) =>
         <div className={styles.childModal} style={{ width: '100%', padding: 24 }}>
           <FormSubHeading>Join or sign in</FormSubHeading>
           <FormParagraph>Sign in or create an account to enhance your experience. Enter your e-mail and password or use an OAuth provider to get started.</FormParagraph>
-          <InputLabel style={{ marginTop: 24 }}>E-mail</InputLabel>
-          <Input onChange={(e) => setEmail(e.target.value)} name="email" style={{ marginTop: 8 }} type="text" placeholder="Your e-mail" value={email} />
-          <InputLabel style={{ marginTop: 24 }}>Password</InputLabel>
-          <Input onChange={(e) => setPassword(e.target.value)} placeholder="Your password" name="password" style={{ marginTop: 8 }} type="password" value={password} />
+          <InputLabel htmlFor={`${id}-email`} style={{ marginTop: 24 }}>
+            E-mail
+          </InputLabel>
+          <Input id={`${id}-email`} onChange={(e) => setEmail(e.target.value)} name="email" style={{ marginTop: 8 }} type="text" placeholder="Your e-mail" value={email} />
+          <InputLabel htmlFor={`${id}-password`} style={{ marginTop: 24 }}>
+            Password
+          </InputLabel>
+          <Input id={`${id}-password`} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" name="password" style={{ marginTop: 8 }} type="password" value={password} />
 
           <div style={{ marginTop: 24 }}>
             <ActionItem icon={`⭢`} active={props.active === 'PERSONAL'} href="/examples/features/authentication/forgot-password">
@@ -130,12 +135,9 @@ const ModalAuthentication: ModalComponent<ModalAuthenticationProps> = (props) =>
           )}
           {showHandleInput && (
             <div style={{ marginTop: 24 }}>
-              <InputLabel>Enter your Bluesky handle:</InputLabel>
-              <Input value={blueskyHandle} onChange={(e) => setBlueskyHandle(e.target.value)} placeholder="e.g., @yourhandle.bsky.social" style={{ width: '100%', marginTop: 8 }} />
-              <Button
-                href={`https://api.internet.dev/authenticate-bluesky?domain=REDIRECT_WIREFRAMES_INTERNET_DEV&handle=${encodeURIComponent(blueskyHandle)}`}
-                style={{ marginTop: 16, width: '100%' }}
-              >
+              <InputLabel htmlFor={`${id}-bluesky`}>Enter your Bluesky handle:</InputLabel>
+              <Input id={`${id}-bluesky`} value={blueskyHandle} onChange={(e) => setBlueskyHandle(e.target.value)} placeholder="e.g., @yourhandle.bsky.social" style={{ width: '100%', marginTop: 8 }} />
+              <Button href={`https://api.internet.dev/authenticate-bluesky?domain=REDIRECT_WIREFRAMES_INTERNET_DEV&handle=${encodeURIComponent(blueskyHandle)}`} style={{ marginTop: 16, width: '100%' }}>
                 Submit
               </Button>
             </div>

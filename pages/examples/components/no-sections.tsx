@@ -13,11 +13,7 @@ import { H1, Lead } from '@elements/type';
 
 function ExampleNoSections(props) {
   return (
-    <Page
-      title="wireframes.internet.dev ➝ components ➝ no sections"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/components/no-sections"
-    >
+    <Page title="wireframes.internet.dev ➝ components ➝ no sections" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/components/no-sections">
       <Navigation />
       <Content>
         <H1>nextjs-css-agent-components</H1>

@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ActionItem from '@elements/marks/ActionItem';
 import Button from '@components/Button';
@@ -31,19 +30,12 @@ function ExampleForms(props) {
   const [unchecked, setUnchecked] = React.useState(false);
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ components ➝ forms"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/components/forms"
-    >
+    <Page title="wireframes.internet.dev ➝ components ➝ forms" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/components/forms">
       <Navigation />
       <GridLayout>
         <ThinAppLayout style={{ background: `var(--theme-background)`, borderTop: `1px solid var(--theme-border)` }}>
           <FormHeading>Example Form</FormHeading>
-          <FormParagraph>
-            Developing a web form requires meticulous attention to several key elements to ensure it is both user-friendly and effective. Firstly, simplicity and clarity are
-            paramount; the form should ask for only necessary information, avoiding any superfluous fields that could deter users.
-          </FormParagraph>
+          <FormParagraph>Developing a web form requires meticulous attention to several key elements to ensure it is both user-friendly and effective. Firstly, simplicity and clarity are paramount; the form should ask for only necessary information, avoiding any superfluous fields that could deter users.</FormParagraph>
           <div style={{ marginTop: 48 }}>
             <ActionItem icon={`⭡`}>Hide item example</ActionItem>
             <ActionItem icon={`⭢`}>Next item example</ActionItem>

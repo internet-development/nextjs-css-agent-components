@@ -1,23 +1,16 @@
 import styles from '@components/FormUpload.module.css';
 
-import React, { useState } from 'react';
-
+import * as React from 'react';
 import * as Utilities from '@common/utilities';
 
 import ActionItem from '@elements/marks/ActionItem';
 import Loader from '@elements/controls/Loader';
 
 function FormUpload(props) {
-  const [isDragOver, setIsDragOver] = useState(false);
+  const id = `template-form-upload-input-${React.useId()}`;
+  const [isDragOver, setIsDragOver] = React.useState(false);
 
   const handleDragOver = (e) => {
-    e.preventDefault();
-    if (!isDragOver) {
-      setIsDragOver(true);
-    }
-  };
-
-  const handleDragEnter = (e) => {
     e.preventDefault();
     setIsDragOver(true);
   };
@@ -29,6 +22,7 @@ function FormUpload(props) {
 
   const handleDrop = (e) => {
     e.preventDefault();
+    setIsDragOver(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       props.onSetFile(e.dataTransfer.files[0]);
     }
@@ -43,17 +37,17 @@ function FormUpload(props) {
 
   if (props.isActionItem) {
     return (
-      <ActionItem icon={props.loading ? <Loader style={{ height: 16, width: 16, borderRadius: 16 }} /> : `⊹`} htmlFor="template-form-upload-input">
-        <input className={styles.input} id="template-form-upload-input" type="file" onChange={handleChange} />
+      <ActionItem icon={props.loading ? <Loader style={{ height: 16, width: 16, borderRadius: 16 }} /> : `⊹`} htmlFor={id}>
+        <input className={styles.input} id={id} type="file" onChange={handleChange} />
         {props.children}
       </ActionItem>
     );
   }
 
   return (
-    <div className={styles.root} onDragOver={handleDragOver} onDragEnter={handleDragEnter} onDragLeave={handleDragLeave} onDrop={handleDrop} style={props.style}>
-      <input className={styles.input} id="template-form-upload-input" type="file" onChange={handleChange} />
-      <label className={Utilities.classNames(styles.body, isDragOver ? styles.hover : null)} htmlFor="template-form-upload-input">
+    <div className={styles.root} onDragOver={handleDragOver} onDragEnter={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} style={props.style}>
+      <input className={styles.input} id={id} type="file" onChange={handleChange} />
+      <label className={Utilities.classNames(styles.body, isDragOver ? styles.hover : null)} htmlFor={id}>
         {!props.loading ? `Upload a file from your machine` : <Loader />}
       </label>
     </div>

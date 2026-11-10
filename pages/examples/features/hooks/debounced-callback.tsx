@@ -1,5 +1,5 @@
-import * as Hooks from '@common/hooks';
 import * as React from 'react';
+import * as Hooks from '@common/hooks';
 
 import Input from '@elements/controls/Input';
 import Page from '@patterns/chrome/Page';
@@ -22,14 +22,10 @@ function ExampleDebouncedCallback(props) {
   React.useEffect(() => {
     window.addEventListener('mousemove', onMouseMove);
     return () => window.removeEventListener('mousemove', onMouseMove);
-  });
+  }, [onMouseMove]);
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ debounced callback"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/hooks/debounced-callback"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ debounced callback" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/hooks/debounced-callback">
       <div
         style={{
           position: 'absolute',

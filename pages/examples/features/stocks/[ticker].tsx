@@ -1,38 +1,42 @@
 import * as React from 'react';
 import * as Server from '@common/server';
-import * as Utilities from '@common/utilities';
 
 import AreaChart from '@elements/charts/AreaChart';
-import AppLayout from '@elements/layouts/AppLayout';
 import Cookies from '@modules/cookies';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import Page from '@patterns/chrome/Page';
 import Table from '@components/Table';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 
 import { H1, Text, SubText, UnitLabel } from '@elements/type';
 import { FormHeading, FormParagraph } from '@elements/type/forms';
 
+const TABLE_HEADINGS = ['key', 'value'];
+
 function ExampleStock(props) {
   const [key, setKey] = React.useState<string>(props.sessionKey);
 
-  const stock = props.stock[props.symbol.toUpperCase()] ? props.stock[props.symbol.toUpperCase()].quote : {};
+  const symbol = String(props.symbol).toUpperCase();
+  const stock = (props.stock && props.stock[symbol] && props.stock[symbol].quote) || {};
 
-  const parsedData =
-    props.data && props.data.length
-      ? props.data.map((item) => ({
-          ...item,
-          date: new Date(item.priceDate),
-          close: +item.close,
-          value: +item.close,
-        }))
-      : null;
+  // Memoized so typing in the KeyHeader does not hand AreaChart a new array and trigger a full D3 redraw.
+  const parsedData = React.useMemo(
+    () =>
+      props.data && props.data.length
+        ? props.data.map((item) => ({
+            ...item,
+            date: new Date(item.priceDate),
+            close: +item.close,
+            value: +item.close,
+          }))
+        : null,
+    [props.data]
+  );
 
   const isDataHydrated = stock && parsedData;
 
-  const tableHeadings = ['key', 'value'];
   const tableData = Object.keys(stock).map((each) => {
     return {
       id: each,
@@ -41,11 +45,7 @@ function ExampleStock(props) {
   });
 
   return (
-    <Page
-      title={`wireframes.internet.dev ➝ features ➝ stocks ➝ symbol: ${props.symbol}`}
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url={`https://wireframes.internet.dev/examples/features/stocks/${props.symbol}`}
-    >
+    <Page title={`wireframes.internet.dev ➝ features ➝ stocks ➝ symbol: ${props.symbol}`} description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url={`https://wireframes.internet.dev/examples/features/stocks/${props.symbol}`}>
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <ThinAppLayout>
         <ThinAppLayoutHeader
@@ -80,7 +80,7 @@ function ExampleStock(props) {
         <br />
         <br />
         {isDataHydrated ? <AreaChart data={parsedData} /> : <FormParagraph>You must be signed in to view stock quotes</FormParagraph>}
-        {isDataHydrated ? <Table data={tableData} headings={tableHeadings} style={{ marginTop: 24 }} /> : null}
+        {isDataHydrated ? <Table data={tableData} headings={TABLE_HEADINGS} style={{ marginTop: 24 }} /> : null}
       </ThinAppLayout>
       <GlobalModalManager />
     </Page>

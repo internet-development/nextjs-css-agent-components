@@ -1,7 +1,7 @@
 .root {
-  font-size: 12px;
-  line-height: 12px;
-  padding: 4px 16px 4px 0px;
+  font-size: var(--type-scale-fixed-tiny);
+  line-height: var(--type-scale-fixed-tiny);
+  padding: 4px 16px 4px 0;
   margin-top: 4px;
   display: inline-block;
 }

@@ -2,7 +2,7 @@ import styles from '@patterns/demos/DemoSidebarLayout.module.css';
 
 import * as React from 'react';
 
-import { H1, H2, H3, H4, Lead, SubLead, P, Title, Text, SubTitle, SubText, UnitLabel } from '@elements/type';
+import { SubTitle, SubText } from '@elements/type';
 
 const Item = (props) => {
   let style = {};

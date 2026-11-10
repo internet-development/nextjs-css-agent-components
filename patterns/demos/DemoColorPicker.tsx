@@ -4,13 +4,6 @@ import * as React from 'react';
 
 import Button from '@components/Button';
 
-const hexToRgba = (hex) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r}, ${g}, ${b}, 1)`;
-};
-
 const hexToHsl = (hex) => {
   const r = parseInt(hex.slice(1, 3), 16) / 255;
   const g = parseInt(hex.slice(3, 5), 16) / 255;
@@ -89,7 +82,12 @@ export default function DemoColorPicker() {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const imageData = ctx.getImageData(x, y, 1, 1).data;
+
+    // The canvas is drawn at 480x188 but displayed at the container width, so map the
+    // click position from CSS pixels to canvas pixels before sampling.
+    const canvasX = Math.min(canvas.width - 1, Math.max(0, Math.floor((x / rect.width) * canvas.width)));
+    const canvasY = Math.min(canvas.height - 1, Math.max(0, Math.floor((y / rect.height) * canvas.height)));
+    const imageData = ctx.getImageData(canvasX, canvasY, 1, 1).data;
 
     const newColor = `#${imageData[0].toString(16).padStart(2, '0')}${imageData[1].toString(16).padStart(2, '0')}${imageData[2].toString(16).padStart(2, '0')}`;
 

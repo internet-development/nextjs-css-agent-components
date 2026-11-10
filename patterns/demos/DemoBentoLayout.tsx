@@ -49,9 +49,6 @@ export default function DemoBentoLayout(props) {
         </div>
         <div className={styles.row}>
           <div className={styles.column}>
-            <div className={styles.full}>VIIII</div>
-          </div>
-          <div className={styles.column}>
             <div className={styles.full}>IX</div>
           </div>
           <div className={styles.column}>
@@ -59,6 +56,9 @@ export default function DemoBentoLayout(props) {
           </div>
           <div className={styles.column}>
             <div className={styles.full}>XI</div>
+          </div>
+          <div className={styles.column}>
+            <div className={styles.full}>XII</div>
           </div>
         </div>
       </div>

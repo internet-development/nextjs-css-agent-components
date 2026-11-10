@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import Edit from '@elements/icons/Edit';
 
-import { H1, H2, H3, H4, Lead, SubLead, P, Title, Text, SubTitle, SubText, UnitLabel } from '@elements/type';
+import { SubText, Title } from '@elements/type';
 
 const DownArrow = (props) => {
   return (
@@ -31,19 +31,9 @@ const Circle = (props) => {
   const strokeDashoffset = circumference - (props.percentage / 100) * circumference;
 
   return (
-    <svg className="circle" viewBox="0 0 100 100" style={props.style}>
+    <svg viewBox="0 0 100 100" style={props.style}>
       <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--theme-border-subdued)" strokeWidth="8" />
-      <circle
-        cx="50"
-        cy="50"
-        r={radius}
-        fill="none"
-        stroke="var(--theme-primary)"
-        strokeWidth="8"
-        strokeDasharray={strokeDasharray}
-        strokeDashoffset={strokeDashoffset}
-        transform="rotate(-90 50 50)"
-      />
+      <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--theme-primary)" strokeWidth="8" strokeDasharray={strokeDasharray} strokeDashoffset={strokeDashoffset} transform="rotate(-90 50 50)" />
     </svg>
   );
 };
@@ -58,10 +48,7 @@ const Item = (props) => {
     <div className={styles.item} style={computedStyles}>
       <div className={styles.header}>
         <div className={styles.left}>
-          <div
-            className={styles.square}
-            style={{ backgroundImage: `url('https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/1d6f4139-3d59-4c0c-94fa-c7f56ec3a275.png')` }}
-          />
+          <div className={styles.square} style={{ backgroundImage: `url('https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/1d6f4139-3d59-4c0c-94fa-c7f56ec3a275.png')` }} />
         </div>
         <div className={styles.right}>
           <Title style={{ padding: `7px 0px 0px 24px` }}>{props.name}</Title>
@@ -80,12 +67,7 @@ const MetaData = ({ completion }) => {
     <div className={styles.details}>
       <div className={styles.meta}>
         <div className={styles.left}>
-          <img
-            alt=""
-            className={styles.avatar}
-            style={{ marginLeft: 16 }}
-            src="https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/f8fc3d36-7707-4d20-86bf-5edc20460f9b.jpg"
-          />
+          <img alt="" className={styles.avatar} style={{ marginLeft: 16 }} src="https://intdev-global.s3.us-west-2.amazonaws.com/public/internet-dev/f8fc3d36-7707-4d20-86bf-5edc20460f9b.jpg" />
         </div>
         <div className={styles.right}>
           <SubText style={{ padding: `3px 8px 6px 10px` }}>

@@ -2,11 +2,12 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const DistributionChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
+  const uid = React.useId().replace(/[^\w-]/g, '');
 
   const drawChart = (width) => {
-    if (!d3Container.current || width <= 0) return;
+    if (!d3Container.current || !props.data || width <= 0) return;
 
     const svg = d3.select(d3Container.current);
     svg.selectAll('*').remove();
@@ -20,7 +21,7 @@ const DistributionChart = (props) => {
     };
 
     Object.entries(waves).forEach(([key, colorRange]) => {
-      const gradient = defs.append('linearGradient').attr('id', `gradient-${key}`).attr('x1', '0%').attr('x2', '0%').attr('y1', '0%').attr('y2', '100%');
+      const gradient = defs.append('linearGradient').attr('id', `${uid}-gradient-${key}`).attr('x1', '0%').attr('x2', '0%').attr('y1', '0%').attr('y2', '100%');
 
       gradient.append('stop').attr('offset', '0%').attr('stop-color', colorRange[0]);
       gradient.append('stop').attr('offset', '100%').attr('stop-color', colorRange[1]);
@@ -65,7 +66,7 @@ const DistributionChart = (props) => {
       .attr('y', (d) => yScale(d.value))
       .attr('height', (d) => height - yScale(d.value))
       .attr('width', xScale.bandwidth())
-      .attr('fill', 'url(#gradient-reversePositive)');
+      .attr('fill', `url(#${uid}-gradient-reversePositive)`);
 
     const line = d3
       .line()
@@ -77,11 +78,13 @@ const DistributionChart = (props) => {
   };
 
   React.useEffect(() => {
-    setContainerWidth(d3Container.current.clientWidth);
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

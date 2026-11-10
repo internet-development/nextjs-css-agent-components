@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
@@ -9,7 +8,7 @@ import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_LEGEND_DATA = [`var(--theme-graph-positive)`];
 const EXAMPLE_LEGEND_DATA_WITH_AREA = [`var(--theme-graph-positive)`, `var(--theme-border)`];
@@ -33,20 +32,12 @@ function ExampleSystemDataVisualizationLine(props) {
   const pageStyles = { padding: `64px 24px 51.5px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ line"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/line"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ line" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/line">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="line" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Line</H2>
-          <P style={paragraphStyles}>
-            A line chart is used when you want to emphasize changes in values for one variable (plotted on the vertical axis) over continuous values of a second variable (plotted
-            on the horizontal axis). This emphasis on patterns of change is conveyed by line segments moving consistently from left to right, allowing the observer to easily
-            identify the slopes of the lines moving up or down.
-          </P>
+          <P style={paragraphStyles}>A line chart is used when you want to emphasize changes in values for one variable (plotted on the vertical axis) over continuous values of a second variable (plotted on the horizontal axis). This emphasis on patterns of change is conveyed by line segments moving consistently from left to right, allowing the observer to easily identify the slopes of the lines moving up or down.</P>
         </div>
 
         <div style={infoStyles}>
@@ -71,9 +62,7 @@ function ExampleSystemDataVisualizationLine(props) {
 
         <div style={infoStyles}>
           <Title>Example C</Title>
-          <Text style={{ marginTop: `12px` }}>
-            This is an example of a React & D3 line chart component with upper and lower confidence intervals and area highlighting that you can use.
-          </Text>
+          <Text style={{ marginTop: `12px` }}>This is an example of a React & D3 line chart component with upper and lower confidence intervals and area highlighting that you can use.</Text>
         </div>
 
         <div style={chartContainerStyles}>
@@ -83,9 +72,7 @@ function ExampleSystemDataVisualizationLine(props) {
 
         <div style={infoStyles}>
           <Title>Example</Title>
-          <Text style={{ marginTop: `12px` }}>
-            This is an example of a React & D3 line chart component with upper and lower confidence intervals and full area highlighting that you can use.
-          </Text>
+          <Text style={{ marginTop: `12px` }}>This is an example of a React & D3 line chart component with upper and lower confidence intervals and full area highlighting that you can use.</Text>
         </div>
 
         <div style={chartContainerStyles}>

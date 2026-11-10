@@ -4,7 +4,9 @@
   background: var(--theme-background);
   border-radius: 4px;
   box-shadow: 0 0 0 1px var(--theme-border);
-  &:hover {
+
+  &:hover,
+  &:has(.select:focus-visible) {
     box-shadow:
       0 0 0 1px var(--theme-border),
       0 0 0 4px var(--theme-input-active);
@@ -41,7 +43,7 @@
 .activeText {
   color: var(--theme-text);
   display: block;
-  padding: 12px 16px 12px 16px;
+  padding: 12px 16px;
   border-radius: 4px;
   line-height: 1.6;
   font-size: var(--type-scale-fixed-medium);
@@ -51,7 +53,7 @@
 .passiveText {
   color: var(--theme-border);
   display: block;
-  padding: 12px 16px 12px 16px;
+  padding: 12px 16px;
   border-radius: 4px;
   line-height: 1.6;
   font-size: var(--type-scale-fixed-medium);

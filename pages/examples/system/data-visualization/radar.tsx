@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
@@ -9,7 +8,7 @@ import Page from '@patterns/chrome/Page';
 import RadarChart from '@elements/charts/RadarChart';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   [
@@ -58,19 +57,12 @@ function ExampleSystemDataVisualizationRadar(props) {
   const pageStyles = { padding: `64px 24px 48px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ radar"
-      description="Explore the capabilities of radar charts in data visualization through this interactive example."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/radar"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ radar" description="Explore the capabilities of radar charts in data visualization through this interactive example." url="https://wireframes.internet.dev/examples/system/data-visualization/radar">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="radar" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Radar</H2>
-          <P style={paragraphStyles}>
-            Radar charts, also known as spider charts or web charts, offer a way to display multivariate data in the form of a two-dimensional chart of three or more quantitative
-            variables represented on axes starting from the same point.
-          </P>
+          <P style={paragraphStyles}>Radar charts, also known as spider charts or web charts, offer a way to display multivariate data in the form of a two-dimensional chart of three or more quantitative variables represented on axes starting from the same point.</P>
         </div>
 
         <div style={infoStyles}>

@@ -2,7 +2,6 @@ import styles from '@patterns/demos/DemoSearchComponentOne.module.css';
 
 import * as React from 'react';
 
-import ActionItem from '@elements/marks/ActionItem';
 import Focus from '@elements/icons/Focus';
 import Plus from '@elements/icons/Plus';
 import Globe from '@elements/icons/Globe';

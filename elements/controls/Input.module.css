@@ -12,9 +12,8 @@
   justify-content: flex-start;
   outline: 0;
   border: 0;
-  box-sizing: border-box;
   transition: 200ms ease all;
-  padding: 0 16px 0 16px;
+  padding: 0 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
   box-shadow: 0 0 0 1px var(--theme-border);
@@ -22,7 +21,6 @@
   &:focus {
     outline: 0;
     border: 0;
-    outline: 0;
     box-shadow:
       0 0 0 1px var(--theme-border),
       0 0 0 4px var(--theme-input-active);

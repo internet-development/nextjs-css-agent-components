@@ -1,16 +1,14 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
 import AreaChart from '@elements/charts/AreaChart';
 import ChartLegend from '@elements/charts/ChartLegend';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
-import GridLayout from '@elements/layouts/GridLayout';
 import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   {
@@ -74,20 +72,12 @@ function ExampleSystemDataVisualizationArea(props) {
   const pageStyles = { padding: `64px 24px 51.5px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ area"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/area"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ area" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/area">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="area" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Area</H2>
-          <P style={paragraphStyles}>
-            An area chart or area graph combines the line graph and the bar chart to show how one or more groups' numeric values change over the progression of a second variable,
-            typically that of time. Area charts are used to represent cumulated totals using numbers or percentages over time. Use area charts to compare multiple quantities while
-            also displaying the relationship each part has to the whole.
-          </P>
+          <P style={paragraphStyles}>An area chart or area graph combines the line graph and the bar chart to show how one or more groups' numeric values change over the progression of a second variable, typically that of time. Area charts are used to represent cumulated totals using numbers or percentages over time. Use area charts to compare multiple quantities while also displaying the relationship each part has to the whole.</P>
         </div>
         <div style={infoStyles}>
           <Title>Example</Title>

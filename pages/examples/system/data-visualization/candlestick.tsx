@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import CandlestickChart from '@elements/charts/CandlestickChart';
@@ -9,8 +8,7 @@ import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
-import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   { date: 'January', open: 30, high: 110, low: 20, close: 105 },
@@ -30,21 +28,12 @@ function ExampleSystemDataVisualizationCandlestick(props) {
   const paragraphStyle = { marginTop: `1rem`, paddingRight: '2px', maxWidth: 768 };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ candlestick"
-      description="Explore our design system with a candlestick chart example. This template is available on GitHub."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/candlestick"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ candlestick" description="Explore our design system with a candlestick chart example. This template is available on GitHub." url="https://wireframes.internet.dev/examples/system/data-visualization/candlestick">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="candlestick" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Candlestick</H2>
-          <P style={paragraphStyle}>
-            Candlestick charts are primarily used in financial analysis to visualize price movements of securities over time. Each "candle" represents four key pieces of
-            information for a specific time period: the opening price, the closing price, the highest price, and the lowest price. This makes candlestick charts highly effective
-            for traders looking to assess market sentiment and potential price direction. They excel in spotting market trends and price patterns, such as reversals or
-            continuations, making them indispensable tools for technical analysis in trading.
-          </P>
+          <P style={paragraphStyle}>Candlestick charts are primarily used in financial analysis to visualize price movements of securities over time. Each "candle" represents four key pieces of information for a specific time period: the opening price, the closing price, the highest price, and the lowest price. This makes candlestick charts highly effective for traders looking to assess market sentiment and potential price direction. They excel in spotting market trends and price patterns, such as reversals or continuations, making them indispensable tools for technical analysis in trading.</P>
         </div>
         <div style={infoStyles}>
           <Title>Example</Title>

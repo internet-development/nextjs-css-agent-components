@@ -21,14 +21,13 @@
   margin-top: 1rem;
 
   &:first-child {
-    margin-top: 0px;
+    margin-top: 0;
   }
 }
 
 .inputLabel {
   font-size: var(--type-scale-fixed-tiny);
   line-height: var(--type-scale-fixed-tiny);
-  text-weight: 600;
   display: block;
   letter-spacing: 0.2px;
 }

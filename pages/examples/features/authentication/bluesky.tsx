@@ -21,20 +21,12 @@ function ExampleAuthentication(props) {
 
   if (props.viewer) {
     return (
-      <Page
-        title="wireframes.internet.dev ➝ features ➝ authentication ➝ you have a session"
-        description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-        url="https://wireframes.internet.dev/examples/features/authentication/bluesky"
-      >
+      <Page title="wireframes.internet.dev ➝ features ➝ authentication ➝ you have a session" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication/bluesky">
         <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
         <ThinAppLayout>
           <FormHeading style={{ marginTop: 64 }}>You have a session</FormHeading>
-          <FormParagraph>
-            Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.
-          </FormParagraph>
-          <FormParagraph>
-            By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.
-          </FormParagraph>
+          <FormParagraph>Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.</FormParagraph>
+          <FormParagraph>By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.</FormParagraph>
           <Button
             loading={loading}
             onClick={async () => {
@@ -62,28 +54,17 @@ function ExampleAuthentication(props) {
   }
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ authentication ➝ bluesky"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/authentication/bluesky"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ authentication ➝ bluesky" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication/bluesky">
       <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
       <ThinAppLayout>
         <FormHeading style={{ marginTop: 64 }}>Sign in with Bluesky</FormHeading>
-        <FormParagraph>
-          The Bluesky team has implemented a new OAuth scope, transition:email that clients can request for access to the account's email so now our API supports authentication
-          through Bluesky the same way Google OAuth would work. The email itself can be accessed via the com.atproto.server.getSession endpoint on the PDS, using an OAuth access
-          token. This is a living an example of this method.
-        </FormParagraph>
+        <FormParagraph>The Bluesky team has implemented a new OAuth scope, transition:email that clients can request for access to the account's email so now our API supports authentication through Bluesky the same way Google OAuth would work. The email itself can be accessed via the com.atproto.server.getSession endpoint on the PDS, using an OAuth access token. This is a living an example of this method.</FormParagraph>
 
         {showHandleInput ? (
           <div style={{ marginTop: 24 }}>
             <InputLabel>Bluesky handle:</InputLabel>
             <Input value={blueskyHandle} onChange={(e) => setBlueskyHandle(e.target.value)} placeholder="@yourhandle.bsky.social" style={{ width: '100%', marginTop: 8 }} />
-            <Button
-              href={`https://api.internet.dev/authenticate-bluesky?domain=REDIRECT_WIREFRAMES_INTERNET_DEV&handle=${encodeURIComponent(blueskyHandle)}`}
-              style={{ marginTop: 16, width: '100%' }}
-            >
+            <Button href={`https://api.internet.dev/authenticate-bluesky?domain=REDIRECT_WIREFRAMES_INTERNET_DEV&handle=${encodeURIComponent(blueskyHandle)}`} style={{ marginTop: 16, width: '100%' }}>
               Submit
             </Button>
           </div>

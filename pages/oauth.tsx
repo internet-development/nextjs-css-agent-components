@@ -8,11 +8,12 @@ function OAuthPage(props) {
   React.useEffect(() => {
     if (Utilities.isEmpty(props.code)) {
       window.location.replace('/');
+      return;
     }
 
     Cookies.set('sitekey', props.code, { secure: true });
     window.location.replace(`/examples/features/authentication/${props.authProvider}`);
-  });
+  }, [props.code, props.authProvider]);
 
   return <div>Redirecting...</div>;
 }

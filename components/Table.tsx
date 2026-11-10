@@ -10,20 +10,17 @@ function generateAutoString(count: number): string {
     return '';
   }
 
-  const autoArray = new Array(count).fill('auto');
-  return autoArray.join(' ');
+  return new Array(count).fill('auto').join(' ');
 }
 
 export default function Table(props) {
-  let gridTemplateColumns = props.isInteractive
-    ? `40px ${generateAutoString(props.headings.length - 1)} repeat(1, 1fr)`
-    : `${generateAutoString(props.headings.length - 1)} repeat(1, 1fr)`;
+  const headings = props.headings && props.headings.length ? props.headings : ['Empty'];
+
+  let gridTemplateColumns = props.isInteractive ? `40px ${generateAutoString(headings.length - 1)} repeat(1, 1fr)` : `${generateAutoString(headings.length - 1)} repeat(1, 1fr)`;
 
   if (!Utilities.isEmpty(props.customWidth)) {
     gridTemplateColumns = props.customWidth;
   }
-
-  let headings = props.headings && props.headings.length ? props.headings : ['Empty'];
 
   return (
     <div className={styles.table} role="grid" style={{ gridTemplateColumns, ...props.style }}>
@@ -31,7 +28,7 @@ export default function Table(props) {
         {props.isInteractive ? <div className={styles.cell} /> : null}
         {headings.map((each, index) => {
           return (
-            <div className={styles.cell} key={`${each}-heading-${index}`}>
+            <div className={styles.cell} key={`${each}-heading-${index}`} role="columnheader">
               {each}
             </div>
           );
@@ -39,8 +36,9 @@ export default function Table(props) {
       </header>
       {props.data && props.data.length ? (
         props.data.map((each, index) => {
-          const value = props.value ? !!props.value.includes(`${each.id}`) : false;
+          const value = props.value ? props.value.includes(`${each.id}`) : false;
           const backgroundColor = value ? `var(--theme-foreground)` : undefined;
+
           return (
             <div className={styles.row} key={`index-${each.id ? each.id : index}`} role="row">
               {props.isInteractive ? (
@@ -50,16 +48,16 @@ export default function Table(props) {
                     name={each.id}
                     onChange={(e) => {
                       if (props.onChange) {
-                        props.onChange({ [e.target.name]: e.target.value });
+                        props.onChange({ [e.target.name]: e.target.checked });
                       }
                     }}
                     value={value}
                   />
                 </div>
               ) : null}
-              {each.data.map((col, index) => {
+              {each.data.map((col, colIndex) => {
                 return (
-                  <div className={styles.column} key={`${col}-data-${index}`} style={{ backgroundColor }}>
+                  <div className={styles.column} key={`data-${colIndex}`} role="gridcell" style={{ backgroundColor }}>
                     {col}
                   </div>
                 );

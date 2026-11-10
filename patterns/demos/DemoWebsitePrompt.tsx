@@ -2,8 +2,7 @@ import styles from '@patterns/demos/DemoWebsitePrompt.module.css';
 
 import * as React from 'react';
 
-import { H1, H2, H3, H4, Lead, SubLead, P, Title, Text, SubTitle, SubText, UnitLabel } from '@elements/type';
-import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+import { SubTitle, SubText } from '@elements/type';
 
 const Zip = (props) => {
   return (
@@ -61,7 +60,7 @@ export default function DemoWebsitePrompt(props) {
       <div className={styles.row}>
         <span className={styles.largeLabel}>Wireframe Application Generator</span>
       </div>
-      <input className={styles.input} defaultValue="An application that works like AirTable + Users." />
+      <input aria-label="Describe your application" className={styles.input} defaultValue="An application that works like AirTable + Users." />
       <Item title="Variant A ➝ Essentials single user spreadsheet template">• Navigation • Footer • SpreadSheet</Item>
       <Item active title="Variant B ➝ Multiplayer spreadsheet template">
         • Navigation • Footer • SpreadSheet-B • WebSockets

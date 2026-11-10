@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-import Content from '@elements/layouts/Content';
 import Cross from '@elements/icons/Cross';
 import DemoElementSpacer from '@patterns/demos/DemoElementSpacer';
 import Footer from '@components/Footer';
@@ -14,11 +13,7 @@ import { H1, Lead } from '@elements/type';
 
 function ExampleHorizontalStackMarketing(props) {
   return (
-    <Page
-      title="wireframes.internet.dev ➝ components ➝ horizontal stack"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/components/horizontal-stack-marketing"
-    >
+    <Page title="wireframes.internet.dev ➝ components ➝ horizontal stack" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/components/horizontal-stack-marketing">
       <Navigation />
       <SectionHorizontalStack
         top={

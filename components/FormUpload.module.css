@@ -24,6 +24,7 @@
   height: 288px;
 }
 
+.root:has(.input:focus-visible) .body,
 .hover {
   box-shadow:
     0 0 0 1px var(--theme-border),

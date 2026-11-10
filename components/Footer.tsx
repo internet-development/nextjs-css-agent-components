@@ -12,11 +12,9 @@ export default function Footer(props) {
     <footer className={styles.root} style={props.style}>
       <div className={styles.row}>
         <div className={styles.column}>
-          <div className={styles.form}>
+          <div>
             <H2>Template</H2>
-            <P style={{ marginTop: `1rem` }}>
-              This Template provides you with a starting point for your website, allowing you to focus on making the design you love instead. Join our mailing list!
-            </P>
+            <P style={{ marginTop: `1rem` }}>This Template provides you with a starting point for your website, allowing you to focus on making the design you love instead. Join our mailing list!</P>
             <Input style={{ marginTop: `2rem` }} placeholder="someone@msn.com" />
             <Button
               style={{ marginTop: `1rem` }}

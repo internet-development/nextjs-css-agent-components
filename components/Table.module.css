@@ -4,14 +4,13 @@
 
 .header {
   display: contents;
-  border-bottom: 1px solid var(--theme-border);
 }
 
 .cell {
   overflow-wrap: break-word;
   white-space: pre-wrap;
   border-bottom: 1px solid var(--theme-border);
-  padding: 8px 24px 12px 0px;
+  padding: 8px 24px 12px 0;
   font-weight: 600;
   font-size: var(--type-scale-fixed-small);
 }
@@ -24,7 +23,7 @@
   overflow-wrap: break-word;
   white-space: pre-wrap;
   border-bottom: 1px solid var(--theme-border);
-  padding: 8px 24px 16px 0px;
+  padding: 8px 24px 16px 0;
   font-size: var(--type-scale-fixed-small);
 
   a {
@@ -41,6 +40,6 @@
 }
 
 .empty {
-  padding: 8px 16px 16px 0px;
+  padding: 8px 16px 16px 0;
   font-size: var(--type-scale-fixed-small);
 }

@@ -13,58 +13,33 @@ API_AES_KEY=
 API_IV_KEY=
 */
 
-export function encrypt(message) {
+function getCipher() {
   if (Utilities.isEmpty(process.env.API_AES_KEY)) {
-    throw new Error('process.env.API_AES_KEY');
-    return;
+    throw new Error('process.env.API_AES_KEY is undefined. Please set the environment variable.');
   }
 
   if (Utilities.isEmpty(process.env.API_IV_KEY)) {
-    throw new Error('process.env.API_IV_KEY');
-    return;
-  }
-
-  const target = AESModule.utils.utf8.toBytes(message);
-  const aesKey = AESModule.utils.utf8.toBytes(process.env.API_AES_KEY);
-  const base64IV = process.env.API_IV_KEY;
-
-  if (!base64IV) {
-    throw new Error('API_IV_KEY is undefined. Please set the environment variable.');
-  }
-
-  const ivBytes = AESModule.utils.hex.toBytes(Buffer.from(base64IV, 'base64').toString('hex'));
-  const aesCtr = new AESModule.ModeOfOperation.ctr(aesKey, new AESModule.Counter(ivBytes));
-  const bytes = aesCtr.encrypt(target);
-  const hex = AESModule.utils.hex.fromBytes(bytes);
-
-  return hex;
-}
-
-export function decrypt(hex) {
-  if (Utilities.isEmpty(process.env.API_AES_KEY)) {
-    throw new Error('process.env.API_AES_KEY');
-    return;
-  }
-
-  if (Utilities.isEmpty(process.env.API_IV_KEY)) {
-    throw new Error('process.env.API_IV_KEY');
-    return;
-  }
-
-  const aesKey = AESModule.utils.utf8.toBytes(process.env.API_AES_KEY);
-  const base64IV = process.env.API_IV_KEY;
-
-  if (!base64IV) {
     throw new Error('process.env.API_IV_KEY is undefined. Please set the environment variable.');
   }
 
-  const ivBytes = AESModule.utils.hex.toBytes(Buffer.from(base64IV, 'base64').toString('hex'));
-  const aesCtr = new AESModule.ModeOfOperation.ctr(aesKey, new AESModule.Counter(ivBytes));
-  const encryptedBytes = AESModule.utils.hex.toBytes(hex);
-  const decryptedBytes = aesCtr.decrypt(encryptedBytes);
-  const decrypted = AESModule.utils.utf8.fromBytes(decryptedBytes);
+  const aesKey = AESModule.utils.utf8.toBytes(process.env.API_AES_KEY);
+  const ivBytes = AESModule.utils.hex.toBytes(Buffer.from(process.env.API_IV_KEY as string, 'base64').toString('hex'));
 
-  return decrypted;
+  return new AESModule.ModeOfOperation.ctr(aesKey, new AESModule.Counter(ivBytes));
+}
+
+export function encrypt(message) {
+  const target = AESModule.utils.utf8.toBytes(message);
+  const bytes = getCipher().encrypt(target);
+
+  return AESModule.utils.hex.fromBytes(bytes);
+}
+
+export function decrypt(hex) {
+  const encryptedBytes = AESModule.utils.hex.toBytes(hex);
+  const decryptedBytes = getCipher().decrypt(encryptedBytes);
+
+  return AESModule.utils.utf8.fromBytes(decryptedBytes);
 }
 
 export function initMiddleware(middleware) {
@@ -85,41 +60,34 @@ export const cors = initMiddleware(
   })
 );
 
-export async function setup(context): Promise<{ sessionKey?: any; viewer?: Record<string, any> | null }> {
-  let viewer = null;
-  let sessionKey = context.req.cookies['sitekey'] || '';
-
-  if (!Utilities.isEmpty(sessionKey)) {
-    try {
-      const response = await fetch('https://api.internet.dev/api/users/viewer', {
-        method: 'PUT',
-        headers: { 'X-API-KEY': sessionKey, 'Content-Type': 'application/json' },
-      });
-      const result = await response.json();
-      if (result && result.viewer) {
-        viewer = result.viewer;
-      }
-    } catch (e) {}
+async function getViewer(key): Promise<Record<string, any> | null> {
+  if (Utilities.isEmpty(key)) {
+    return null;
   }
+
+  try {
+    const response = await fetch('https://api.internet.dev/api/users/viewer', {
+      method: 'PUT',
+      headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
+    });
+    const result = await response.json();
+    if (result && result.viewer) {
+      return result.viewer;
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+export async function setup(context): Promise<{ sessionKey?: any; viewer?: Record<string, any> | null }> {
+  const sessionKey = context.req.cookies['sitekey'] || '';
+  const viewer = await getViewer(sessionKey);
 
   return { sessionKey, viewer };
 }
 
 export async function tryKeyWithoutCookie(key): Promise<{ sessionKey?: any; viewer?: Record<string, any> | null }> {
-  let viewer = null;
-
-  if (!Utilities.isEmpty(key)) {
-    try {
-      const response = await fetch('https://api.internet.dev/api/users/viewer', {
-        method: 'PUT',
-        headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
-      });
-      const result = await response.json();
-      if (result && result.viewer) {
-        viewer = result.viewer;
-      }
-    } catch (e) {}
-  }
+  const viewer = await getViewer(key);
 
   return { sessionKey: key, viewer };
 }

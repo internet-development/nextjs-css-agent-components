@@ -1,10 +1,8 @@
 import styles from '@components/CheckmarkItem.module.css';
 
-import * as React from 'react';
-
 import Checkmark from '@elements/icons/Checkmark';
 
-export default function CheckMarkItem(props) {
+export default function CheckmarkItem(props) {
   if (props.isMinimal) {
     return (
       <div className={styles.itemMinimal} style={props.style}>

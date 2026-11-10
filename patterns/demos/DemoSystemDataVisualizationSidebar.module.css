@@ -9,13 +9,13 @@
   font-weight: 600;
   letter-spacing: 0.2px;
   color: var(--theme-text);
-  padding: 8px 24px 8px 24px;
+  padding: 8px 24px;
   background-color: var(--theme-background);
   border-bottom: 1px solid var(--theme-border);
   text-decoration: none;
 
   &:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
   }
 
   &:visited {
@@ -36,11 +36,11 @@
   font-weight: 600;
   letter-spacing: 0.2px;
   color: var(--theme-primary);
-  padding: 8px 24px 8px 24px;
+  padding: 8px 24px;
   background-color: var(--theme-background);
   border-bottom: 1px solid var(--theme-border);
 
   &:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
   }
 }

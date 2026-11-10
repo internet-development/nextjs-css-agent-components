@@ -1,16 +1,14 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
-import GridLayout from '@elements/layouts/GridLayout';
 import HistogramChart from '@elements/charts/HistogramChart';
 import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   {
@@ -98,20 +96,12 @@ function ExampleSystemDataVisualizationHistogram(props) {
   const pageStyles = { padding: `64px 24px 55px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ histogram"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/histogram"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ histogram" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/histogram">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="histogram" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Histogram</H2>
-          <P style={paragraphStyles}>
-            Histograms excel in showing the distribution of data across different intervals, revealing underlying patterns like normal distribution or skewness. They are
-            particularly effective when you need to visualize the frequency of data points within certain ranges and are useful for highlighting outliers, gaps, or clusters. This
-            makes them invaluable for statistical analysis, helping to understand the spread and central tendencies within sets of data.
-          </P>
+          <P style={paragraphStyles}>Histograms excel in showing the distribution of data across different intervals, revealing underlying patterns like normal distribution or skewness. They are particularly effective when you need to visualize the frequency of data points within certain ranges and are useful for highlighting outliers, gaps, or clusters. This makes them invaluable for statistical analysis, helping to understand the spread and central tendencies within sets of data.</P>
         </div>
 
         <div style={infoStyles}>

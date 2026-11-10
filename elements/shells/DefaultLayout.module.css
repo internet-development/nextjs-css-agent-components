@@ -17,24 +17,9 @@
   right: 24px;
   bottom: 24px;
   max-width: 156px;
-  padding: 16px 16px 16px 16px;
+  padding: 16px;
   border: 1px solid var(--theme-border);
   background: var(--theme-background);
   border-radius: 4px;
-  box-shadow: 0 1px 4px var(--theme-box-shadow-modal);
   z-index: 1;
-}
-
-.link {
-  color: var(--theme-text);
-  font-weight: 600;
-  text-decoration: none;
-
-  &:visited {
-    color: var(--theme-text);
-  }
-
-  &:hover {
-    color: var(--theme-primary);
-  }
 }

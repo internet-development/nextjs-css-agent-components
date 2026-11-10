@@ -10,7 +10,7 @@
 
   @media (max-width: 768px) {
     flex-wrap: wrap;
-    padding: 0px;
+    padding: 0;
   }
 }
 
@@ -22,7 +22,7 @@
 
   @media (max-width: 768px) {
     display: block;
-    padding: 0px;
+    padding: 0;
     margin-top: 64px;
   }
 }
@@ -36,7 +36,7 @@
 
   @media (max-width: 768px) {
     display: block;
-    padding-left: 0px;
+    padding-left: 0;
   }
 }
 
@@ -49,7 +49,7 @@
 
   @media (max-width: 768px) {
     display: block;
-    padding-right: 0px;
+    padding-right: 0;
   }
 }
 
@@ -59,7 +59,7 @@
 
   @media (max-width: 768px) {
     width: 100%;
-    padding: 0px 0px 48px 0px;
+    padding: 0 0 48px 0;
   }
 }
 
@@ -71,7 +71,7 @@
   @media (max-width: 768px) {
     text-align: left;
     width: 25%;
-    padding: 0px;
+    padding: 0;
   }
 }
 
@@ -81,16 +81,6 @@
   font-weight: 600;
   margin-top: 10px;
   display: block;
-  text-decoration: none;
-  transition: 200ms ease all;
-
-  &:visited {
-    color: var(--theme-text);
-  }
-
-  &:hover {
-    opacity: 1;
-  }
 }
 
 .item {
@@ -129,11 +119,6 @@
   }
 
   &:last-child {
-    margin-right: 0px;
+    margin-right: 0;
   }
-}
-
-.copy {
-  display: inline-block;
-  font-size: var(--type-scale-7);
 }

@@ -1,8 +1,6 @@
-import * as Constants from '@common/constants';
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
-import * as Utilities from '@common/utilities';
 
 import Button from '@components/Button';
 import Cookies from '@modules/cookies';
@@ -14,7 +12,7 @@ import ModalError from '@patterns/modals/ModalError';
 import MonospacePreview from '@components/MonospacePreview';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 
 import { FormHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 import { useModals } from '@runtime/modals/ModalContext';
@@ -34,11 +32,7 @@ function ExampleFilesGCS(props) {
   };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ files GCS"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/files-gcs"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ files GCS" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/files-gcs">
       <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
 
       <ThinAppLayout>
@@ -84,7 +78,7 @@ function ExampleFilesGCS(props) {
                   return;
                 }
 
-                const response = await Queries.onUserDeleteData({ id: each.id, key });
+                await Queries.onUserDeleteData({ id: each.id, key });
                 const list = await Queries.onUserListData({ key });
                 setUploading(false);
 
@@ -103,10 +97,7 @@ function ExampleFilesGCS(props) {
         })}
 
         <FormHeading style={{ marginTop: 64 }}>Upload (GCS)</FormHeading>
-        <FormParagraph>
-          Uses Google Cloud Storage as the destination for your hosted object. The following steps represent whether or not you have permissions to upload a file. To upload a file
-          you need to be part of an organization and have been granted permissions.
-        </FormParagraph>
+        <FormParagraph>Uses Google Cloud Storage as the destination for your hosted object. The following steps represent whether or not you have permissions to upload a file. To upload a file you need to be part of an organization and have been granted permissions.</FormParagraph>
 
         <InputLabel style={{ marginTop: 24 }}>Domain (optional)</InputLabel>
         <Input autoComplete="off" onChange={(e) => setDomain(e.target.value)} style={{ marginTop: 8 }} type="text" value={domain} />
@@ -123,7 +114,7 @@ function ExampleFilesGCS(props) {
 
             if (response.error) {
               setUploading(false);
-              onError(response.message);
+              onError(response.error);
               return;
             }
 

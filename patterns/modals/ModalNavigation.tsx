@@ -19,7 +19,18 @@ const ModalNavigation: ModalComponent<ModalNavigationProps> = (props) => {
 
   return (
     <OutsideElementEvent className={styles.modal} onOutsideEvent={() => props.onClose()} style={{ textAlign: style.side as any, top: style.top, right: style.right }}>
-      <span className={styles.item} onClick={() => Utilities.onHandleThemeChange()}>
+      <span
+        className={styles.item}
+        onClick={() => Utilities.onHandleThemeChange()}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            Utilities.onHandleThemeChange();
+          }
+        }}
+        role="button"
+        tabIndex={0}
+      >
         Rotate Theme
       </span>
       <a href="/examples/features/settings" className={styles.item}>

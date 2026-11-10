@@ -1,11 +1,10 @@
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
 import * as Utilities from '@common/utilities';
 
 import ActionItem from '@elements/marks/ActionItem';
 import Button from '@components/Button';
-import Content from '@elements/layouts/Content';
 import Cookies from '@modules/cookies';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import Input from '@elements/controls/Input';
@@ -14,10 +13,9 @@ import ModalError from '@patterns/modals/ModalError';
 import MonospacePreview from '@components/MonospacePreview';
 import Page from '@patterns/chrome/Page';
 import TextArea from '@elements/controls/TextArea';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 import ThreeColumnAppLayout from '@elements/layouts/ThreeColumnAppLayout';
 
-import { P } from '@elements/type';
 import { FormHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 import { useModals } from '@runtime/modals/ModalContext';
 
@@ -136,7 +134,7 @@ function ExampleInvoices(props) {
                 return;
               }
 
-              const response = await Queries.onDeleteDocumentById({ id: each.id, key });
+              await Queries.onDeleteDocumentById({ id: each.id, key });
               const domain = Utilities.getDomainFromEmailWithoutAnySubdomain(props.viewer.email);
               const results = await Queries.onRefreshDocuments({ key, type: DOCUMENT_TYPE, domain });
               if (!results) {
@@ -160,11 +158,7 @@ function ExampleInvoices(props) {
   );
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ invoices"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/invoices"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ invoices" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/invoices">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <ThreeColumnAppLayout sidebar={sidebar} details={details}>
         {updates && currentInvoice ? (

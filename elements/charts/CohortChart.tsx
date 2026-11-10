@@ -1,5 +1,5 @@
-import * as React from 'react';
 import * as d3 from 'd3';
+import * as React from 'react';
 
 function getColorsBasedOnValue(value) {
   const maxValue = 100;
@@ -20,7 +20,7 @@ function getColorsBasedOnValue(value) {
 }
 
 const CohortChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
 
   const drawChart = (width) => {
@@ -50,7 +50,6 @@ const CohortChart = (props) => {
     const yAxis = g.append('g').call(d3.axisLeft(yScale).tickSize(0));
 
     xAxis.selectAll('.tick text').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-small)');
-    g.selectAll('.domain').remove();
     yAxis.selectAll('.tick text').attr('text-anchor', 'end').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-small)');
     g.selectAll('.domain').remove();
 
@@ -81,11 +80,13 @@ const CohortChart = (props) => {
   };
 
   React.useEffect(() => {
-    setContainerWidth(d3Container.current.clientWidth);
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

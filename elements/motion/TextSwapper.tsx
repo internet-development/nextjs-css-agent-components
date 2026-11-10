@@ -2,13 +2,6 @@ import styles from '@elements/motion/TextSwapper.module.css';
 
 import * as React from 'react';
 
-const buildAnimationStyle = (type: AnimationType, duration: string): object => {
-  return {
-    animation: `${type} ${duration}`,
-    animationFillMode: 'forwards',
-  };
-};
-
 type AnimationType = 'fade' | 'slideDown' | 'slideUp' | 'slideLeft' | 'slideRight' | 'blur';
 
 type TextSwapProps = {
@@ -20,28 +13,30 @@ type TextSwapProps = {
 };
 
 const TextSwapper = ({ animationType = 'fade', animationDuration = '2.4s', interval = 2400, style, strings }: TextSwapProps) => {
-  const defaultStyle = buildAnimationStyle(animationType, animationDuration);
-
-  const [currString, setCurrString] = React.useState(strings[0]);
-  const [animationStyle, setAnimationStyle] = React.useState(defaultStyle);
+  const [index, setIndex] = React.useState(0);
+  const count = strings.length;
 
   React.useEffect(() => {
-    const timer = setInterval(() => {
-      const currIndex: number = strings.indexOf(currString);
-      const nextIndex: number = currIndex < strings.length - 1 ? currIndex + 1 : 0;
-      setCurrString(strings[nextIndex]);
+    if (count < 2) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % count);
     }, interval);
+
     return () => {
-      setAnimationStyle({});
-      clearInterval(timer);
-      setAnimationStyle(animationStyle);
+      window.clearInterval(timer);
     };
-  }, [currString, strings, interval, animationStyle]);
+  }, [count, interval]);
+
+  const animationStyle = React.useMemo<React.CSSProperties>(() => ({ animation: `${animationType} ${animationDuration}`, animationFillMode: 'forwards' }), [animationType, animationDuration]);
+  const safeIndex = count ? index % count : 0;
 
   return (
     <span className={styles.root} style={style}>
-      <span className={styles.animation} key={currString} style={animationStyle}>
-        {currString}
+      <span className={styles.animation} key={safeIndex} style={animationStyle}>
+        {strings[safeIndex]}
       </span>
     </span>
   );

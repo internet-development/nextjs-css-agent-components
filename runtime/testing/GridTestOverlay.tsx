@@ -1,63 +1,20 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import * as React from 'react';
 
-interface GridLines {
-  vertical: React.ReactNode[];
-  horizontal: React.ReactNode[];
-}
+const GRID_SIZE = 16;
+const GRID_COLOR = 'rgba(255, 0, 0, 0.35)';
 
 const GridTestOverlay: React.FC = () => {
-  const [gridLines, setGridLines] = useState<GridLines>({ vertical: [], horizontal: [] });
+  const [height, setHeight] = React.useState(0);
 
-  useEffect(() => {
-    const generateGrid = () => {
-      const vertical: React.ReactNode[] = [];
-      const horizontal: React.ReactNode[] = [];
-      const screenWidth = window.innerWidth;
-      const bodyHeight = document.body.scrollHeight;
+  React.useEffect(() => {
+    const measure = () => setHeight(document.body.scrollHeight);
 
-      for (let x = 0; x < screenWidth; x += 16) {
-        vertical.push(
-          <div
-            key={`v-${x}`}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: `${x}px`,
-              width: '1px',
-              height: `${bodyHeight}px`,
-              backgroundColor: 'rgba(255, 0, 0, 0.35)',
-              pointerEvents: 'none',
-            }}
-          />
-        );
-      }
+    measure();
+    window.addEventListener('resize', measure);
 
-      for (let y = 0; y < bodyHeight; y += 16) {
-        horizontal.push(
-          <div
-            key={`h-${y}`}
-            style={{
-              position: 'absolute',
-              top: `${y}px`,
-              left: 0,
-              width: '100vw',
-              height: '1px',
-              backgroundColor: 'rgba(255, 0, 0, 0.35)',
-              pointerEvents: 'none',
-            }}
-          />
-        );
-      }
-
-      setGridLines({ vertical, horizontal });
-    };
-
-    generateGrid();
-    window.addEventListener('resize', generateGrid);
-
-    return () => window.removeEventListener('resize', generateGrid);
+    return () => window.removeEventListener('resize', measure);
   }, []);
 
   return (
@@ -67,13 +24,13 @@ const GridTestOverlay: React.FC = () => {
         top: 0,
         left: 0,
         width: '100vw',
+        height,
         pointerEvents: 'none',
         zIndex: 1,
+        backgroundImage: `linear-gradient(to right, ${GRID_COLOR} 1px, transparent 1px), linear-gradient(to bottom, ${GRID_COLOR} 1px, transparent 1px)`,
+        backgroundSize: `${GRID_SIZE}px ${GRID_SIZE}px`,
       }}
-    >
-      {gridLines.vertical}
-      {gridLines.horizontal}
-    </div>
+    />
   );
 };
 

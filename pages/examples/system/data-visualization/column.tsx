@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import BarGraphWithLines from '@elements/charts/BarGraphWithLines';
 import ChartLegend from '@elements/charts/ChartLegend';
@@ -10,7 +9,7 @@ import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   { category: 'A', positive: 10, neutral: 5, negative: -5, positive_lower_ci: 8, positive_upper_ci: 12, negative_lower_ci: -6, negative_upper_ci: -4 },
@@ -131,19 +130,12 @@ function ExampleSystemDataVisualizationColumn(props) {
   const pageStyles = { padding: `64px 24px 48px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ column"
-      description="A lightweight website template to test our design system with a column chart example. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/column"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ column" description="A lightweight website template to test our design system with a column chart example. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/column">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="column" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Column</H2>
-          <P style={paragraphStyles}>
-            Column charts are used to show data changes over a period of time or illustrate comparisons among items. In column charts, categories are typically organized along the
-            horizontal axis and values along the vertical axis.
-          </P>
+          <P style={paragraphStyles}>Column charts are used to show data changes over a period of time or illustrate comparisons among items. In column charts, categories are typically organized along the horizontal axis and values along the vertical axis.</P>
         </div>
         <div style={infoStyles}>
           <Title>Example</Title>

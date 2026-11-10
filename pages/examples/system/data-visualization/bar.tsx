@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
@@ -10,7 +9,7 @@ import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, SubText, Text, Title } from '@elements/type';
+import { H2, P, Text, Title } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   {
@@ -55,19 +54,12 @@ function ExampleSystemDataVisualizationBar(props) {
   const paragraphStyle = { marginTop: `1rem`, paddingRight: '2px', maxWidth: 768 };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ bar"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/bar"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ bar" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/bar">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="bar" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Bar</H2>
-          <P style={paragraphStyle}>
-            Bar charts are a type of graph that are used to display and compare the number, frequency, or other measure (e.g., mean) for different discrete categories of data. In
-            the vertical version of a bar chart, the categories are displayed on the vertical axis and the values on the horizontal axis.
-          </P>
+          <P style={paragraphStyle}>Bar charts are a type of graph that are used to display and compare the number, frequency, or other measure (e.g., mean) for different discrete categories of data. In the vertical version of a bar chart, the categories are displayed on the vertical axis and the values on the horizontal axis.</P>
         </div>
 
         <div style={infoStyles}>

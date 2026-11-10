@@ -5,23 +5,23 @@ import * as React from 'react';
 export default function DemoIndex(props) {
   return (
     <div className={styles.root}>
-      {props.data.map((each) => {
-        const nested = each.data.map((each) => {
+      {props.data.map((theme, themeIndex) => {
+        const nested = (theme.data || []).map((subject, subjectIndex) => {
           return (
-            <div className={styles.subject}>
-              <span className={styles.left}>{each.name}</span>
-              <span className={styles.right}>{each.page}</span>
+            <div className={styles.subject} key={`${subject.page}-${subjectIndex}`}>
+              <span className={styles.left}>{subject.name}</span>
+              <span className={styles.right}>{subject.page}</span>
             </div>
           );
         });
 
         return (
-          <div className={styles.themeParent}>
+          <div className={styles.themeParent} key={`${theme.page}-${themeIndex}`}>
             <div className={styles.theme}>
               <span className={styles.left} style={{ letterSpacing: 2 }}>
-                {each.name}
+                {theme.name}
               </span>
-              <span className={styles.right}>{each.page}</span>
+              <span className={styles.right}>{theme.page}</span>
             </div>
             {nested.length ? <div className={styles.subjectParent}>{nested}</div> : null}
           </div>

@@ -1,9 +1,9 @@
 .root {
-  padding: 0 24px 0 24px;
+  padding: 0 24px;
   width: 100%;
 
   @media (max-width: 768px) {
-    padding: 0px;
+    padding: 0;
   }
 }
 
@@ -13,7 +13,7 @@
   width: 100%;
 
   @media (max-width: 768px) {
-    border-bottom: 0px solid var(--theme-border);
+    border-bottom: 0;
   }
 }
 
@@ -39,15 +39,14 @@
   box-shadow: 1px 0 0 0 var(--theme-border);
   text-align: left;
   width: 33.3333%;
-  -webkit-appearance: none;
 
   &:last-child {
-    box-shadow: 0px 0 0 0 var(--theme-border);
+    box-shadow: none;
   }
 
   @media (max-width: 768px) {
     width: 100%;
-    box-shadow: 0px 0 0 0 var(--theme-border);
+    box-shadow: none;
   }
 }
 
@@ -55,7 +54,7 @@
   padding: 12px;
 
   @media (max-width: 768px) {
-    padding: 0px;
+    padding: 0;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -81,7 +80,7 @@
 
   @media (max-width: 768px) {
     width: 144px;
-    padding: 36px 24px 24px 24px;
+    padding: 36px 24px 24px;
     height: unset;
     min-height: unset;
     min-width: unset;

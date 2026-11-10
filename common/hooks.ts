@@ -1,30 +1,39 @@
 import * as React from 'react';
 
+// Calls `f` immediately, then at most once per `ms`. If calls arrive while throttled, the latest one runs when the window ends.
 export function useDebouncedCallback<T>(ms: number, f: (...args: T[]) => void, deps: any[]): (...args: T[]) => void {
-  let throttled = false;
-  let latestArgs: T | null = null;
+  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingRef = React.useRef<{ args: T } | null>(null);
 
-  const clearThrottle = () => {
-    throttled = false;
-
-    // If more events came in while throttled, send the latest one now
-    if (latestArgs !== null) {
-      f(latestArgs);
-      latestArgs = null;
-    }
-  };
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      pendingRef.current = null;
+    };
+  }, []);
 
   return React.useCallback(
     (args) => {
-      if (throttled) {
-        latestArgs = args;
-      } else {
-        f(args);
-
-        throttled = true;
-
-        setTimeout(clearThrottle, ms);
+      if (timeoutRef.current) {
+        pendingRef.current = { args };
+        return;
       }
+
+      f(args);
+
+      timeoutRef.current = setTimeout(() => {
+        timeoutRef.current = null;
+
+        // If more events came in while throttled, send the latest one now
+        if (pendingRef.current) {
+          const pending = pendingRef.current;
+          pendingRef.current = null;
+          f(pending.args);
+        }
+      }, ms);
     },
     [...deps, ms]
   );

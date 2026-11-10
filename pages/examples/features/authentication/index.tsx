@@ -1,5 +1,5 @@
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
 import * as Utilities from '@common/utilities';
 
@@ -13,9 +13,7 @@ import ModalError from '@patterns/modals/ModalError';
 import MonospacePreview from '@components/MonospacePreview';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
 
-import { P } from '@elements/type';
 import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 import { useModals } from '@runtime/modals/ModalContext';
 
@@ -34,20 +32,12 @@ function ExampleAuthentication(props) {
 
   if (props.viewer) {
     return (
-      <Page
-        title="wireframes.internet.dev ➝ features ➝ you have a session"
-        description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-        url="https://wireframes.internet.dev/examples/features/authentication"
-      >
+      <Page title="wireframes.internet.dev ➝ features ➝ you have a session" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication">
         <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
         <ThinAppLayout>
           <FormHeading style={{ marginTop: 64 }}>You have a session</FormHeading>
-          <FormParagraph>
-            Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.
-          </FormParagraph>
-          <FormParagraph>
-            By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.
-          </FormParagraph>
+          <FormParagraph>Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.</FormParagraph>
+          <FormParagraph>By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.</FormParagraph>
           <Button
             loading={loading}
             onClick={async () => {
@@ -75,18 +65,12 @@ function ExampleAuthentication(props) {
   }
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ authentication"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/authentication"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ authentication" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication">
       <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
       <ThinAppLayout>
         <FormHeading style={{ marginTop: 64 }}>Sign in</FormHeading>
         <FormParagraph>Sign in or create an account to enhance your experience. Simply enter your e-mail and password to get started.</FormParagraph>
-        <FormParagraph>
-          Using a Cookie to maintain your session is entirely optional. Once you've successfully signed in, you'll have the option to use a Cookie to persist your session.
-        </FormParagraph>
+        <FormParagraph>Using a Cookie to maintain your session is entirely optional. Once you've successfully signed in, you'll have the option to use a Cookie to persist your session.</FormParagraph>
         <FormParagraph>Remember to handle your API key with care for security purposes. This is just an example template.</FormParagraph>
         <InputLabel style={{ marginTop: 48 }}>E-mail</InputLabel>
         <Input onChange={(e) => setEmail(e.target.value)} name="email" style={{ marginTop: 8 }} type="text" placeholder="Your e-mail" value={email} />
@@ -94,7 +78,7 @@ function ExampleAuthentication(props) {
         <Input onChange={(e) => setPassword(e.target.value)} placeholder="Your password" name="password" style={{ marginTop: 8 }} type="password" value={password} />
 
         <div style={{ marginTop: 24 }}>
-          <ActionItem icon={`⭢`} active={props.active === 'PERSONAL'} href="/examples/features/authentication/forgot-password">
+          <ActionItem icon={`⭢`} href="/examples/features/authentication/forgot-password">
             Forgot password?
           </ActionItem>
         </div>
@@ -160,10 +144,7 @@ function ExampleAuthentication(props) {
         {currentUser ? (
           <>
             <FormSubHeading style={{ marginTop: 64 }}>Your user data</FormSubHeading>
-            <FormParagraph>
-              You can grab your API key from the API response below. If you're modifying this template, you will need to implement your own session management if you want to
-              provide a better user experience.
-            </FormParagraph>
+            <FormParagraph>You can grab your API key from the API response below. If you're modifying this template, you will need to implement your own session management if you want to provide a better user experience.</FormParagraph>
             <FormParagraph>If you verify your e-mail, your user account level should update.</FormParagraph>
             <MonospacePreview style={{ marginTop: 24, opacity: 1 }} title="User Response - /api/users/authenticate">
               {JSON.stringify(currentUser, null, 2)}

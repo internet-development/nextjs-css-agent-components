@@ -1,9 +1,11 @@
+import styles from '@elements/visuals/IsometricProductBox.module.css';
+
 import * as React from 'react';
 import * as Utilities from '@common/utilities';
 
-import styles from '@elements/visuals/IsometricProductBox.module.css';
+const BOX_SIZE = 800;
 
-interface ResizableProductBoxProps {
+interface IsometricProductBoxProps {
   children?: React.ReactNode;
   disableResize?: boolean;
   ref?: React.Ref<HTMLDivElement>;
@@ -11,76 +13,43 @@ interface ResizableProductBoxProps {
   y: number;
 }
 
-const IsometricProductBox = React.forwardRef<HTMLDivElement, ResizableProductBoxProps>((props, ref) => {
+const IsometricProductBox = React.forwardRef<HTMLDivElement, IsometricProductBoxProps>((props, ref) => {
+  const [position, setPosition] = React.useState({ x: props.x, y: props.y });
   const [isDragging, setIsDragging] = React.useState(false);
-  const [initialMouseX, setInitialMouseX] = React.useState(0);
-  const [initialMouseY, setInitialMouseY] = React.useState(0);
-  const [dx, setDx] = React.useState(props.x);
-  const [dy, setDy] = React.useState(props.y);
-  const [width, setWidth] = React.useState(800);
-  const [height, setHeight] = React.useState(800);
-  const [resizeEdge, setResizeEdge] = React.useState('');
+  const pointerRef = React.useRef({ x: 0, y: 0 });
 
-  const handleMouseMove = React.useCallback(
-    (e) => {
-      if (isDragging) {
-        const deltaX = e.clientX - initialMouseX;
-        const deltaY = e.clientY - initialMouseY;
-        setDx(dx + deltaX);
-        setDy(dy + deltaY);
-        setInitialMouseX(e.clientX);
-        setInitialMouseY(e.clientY);
-      } else if (resizeEdge) {
-        if (resizeEdge === 'right') {
-          setWidth(Math.max(100, width + (e.clientX - initialMouseX)));
-        } else if (resizeEdge === 'bottom') {
-          setHeight(Math.max(100, height + (e.clientY - initialMouseY)));
-        } else if (resizeEdge === 'left') {
-          const newWidth = Math.max(100, width - (e.clientX - initialMouseX));
-          if (newWidth > 100) {
-            setDx(dx + (e.clientX - initialMouseX));
-            setWidth(newWidth);
-          }
-        } else if (resizeEdge === 'top') {
-          const newHeight = Math.max(100, height - (e.clientY - initialMouseY));
-          if (newHeight > 100) {
-            setDy(dy + (e.clientY - initialMouseY));
-            setHeight(newHeight);
-          }
-        }
-        setInitialMouseX(e.clientX);
-        setInitialMouseY(e.clientY);
-      }
-    },
-    [isDragging, resizeEdge, initialMouseX, initialMouseY, dx, dy, width, height]
-  );
-
-  const handleMouseUp = React.useCallback(() => {
-    setIsDragging(false);
-    setResizeEdge('');
-  }, []);
-
+  // The document listeners are attached once per drag and read the pointer from a ref, instead of being re-bound on every mousemove.
   React.useEffect(() => {
-    if (isDragging || resizeEdge) {
-      document.addEventListener('mousemove', handleMouseMove);
-      document.addEventListener('mouseup', handleMouseUp);
-      return () => {
-        document.removeEventListener('mousemove', handleMouseMove);
-        document.removeEventListener('mouseup', handleMouseUp);
-      };
-    }
-  }, [handleMouseMove, handleMouseUp, isDragging, resizeEdge]);
-
-  const handleMouseDown = (e) => {
-    if (e.target.dataset.resizer) {
-      setResizeEdge(e.target.dataset.resizer);
-    } else if (e.target.dataset.header) {
-      setIsDragging(true);
-    } else {
+    if (!isDragging) {
       return;
     }
-    setInitialMouseX(e.clientX);
-    setInitialMouseY(e.clientY);
+
+    const handleMouseMove = (e) => {
+      const deltaX = e.clientX - pointerRef.current.x;
+      const deltaY = e.clientY - pointerRef.current.y;
+      pointerRef.current = { x: e.clientX, y: e.clientY };
+      setPosition((current) => ({ x: current.x + deltaX, y: current.y + deltaY }));
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging]);
+
+  const handleMouseDown = (e) => {
+    if (!e.target.dataset.header) {
+      return;
+    }
+
+    setIsDragging(true);
+    pointerRef.current = { x: e.clientX, y: e.clientY };
     e.preventDefault();
   };
 
@@ -90,24 +59,24 @@ const IsometricProductBox = React.forwardRef<HTMLDivElement, ResizableProductBox
       className={styles.box}
       ref={ref}
       style={{
-        width: `${width}px`,
-        height: `${height}px`,
-        transform: `translate(${dx}px, ${dy}px)`,
+        width: `${BOX_SIZE}px`,
+        height: `${BOX_SIZE}px`,
+        transform: `translate(${position.x}px, ${position.y}px)`,
       }}
       onMouseDown={handleMouseDown}
     >
       <div
         className={styles.anchor}
         style={{
-          width: `${width}px`,
-          height: `${height}px`,
+          width: `${BOX_SIZE}px`,
+          height: `${BOX_SIZE}px`,
         }}
       >
         <div
           className={styles.cube}
           style={{
-            width: `${width}px`,
-            height: `${height}px`,
+            width: `${BOX_SIZE}px`,
+            height: `${BOX_SIZE}px`,
           }}
         >
           <div
@@ -203,11 +172,7 @@ const IsometricProductBox = React.forwardRef<HTMLDivElement, ResizableProductBox
                 <div className={styles.column}>
                   <span style={{ textTransform: 'uppercase', letterSpacing: 0, fontWeight: 600 }}>12dc07b5-be2d-4514-959e-13b8d1832002</span>
                   <br />
-                  <br />{' '}
-                  <span style={{ display: 'block', paddingLeft: 16, borderLeft: `4px solid #dcdcdc`, opacity: 0.6 }}>
-                    Make me a website that allows anyone to make a multiplayer spreadsheet, with a standard marketing page, but you can test the product from the marketing page,
-                    and add Google sign in and Bluesky sign in.
-                  </span>
+                  <br /> <span style={{ display: 'block', paddingLeft: 16, borderLeft: `4px solid #dcdcdc`, opacity: 0.6 }}>Make me a website that allows anyone to make a multiplayer spreadsheet, with a standard marketing page, but you can test the product from the marketing page, and add Google sign in and Bluesky sign in.</span>
                 </div>
                 <div className={styles.column} style={{ textTransform: 'uppercase', letterSpacing: 0 }}>
                   ⎯⊹ 13 pages

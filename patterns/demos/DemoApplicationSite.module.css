@@ -4,43 +4,38 @@
 
 .flex {
   max-width: 1248px;
-  padding: 0 48px 0 48px;
-  margin: 0 auto 0 auto;
+  padding: 0 48px;
+  margin: 0 auto;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
 
   @media (max-width: 768px) {
-    padding: 0 24px 0 24px;
+    padding: 0 24px;
   }
 }
 
 .flexWide {
   max-width: 1584px;
-  padding: 0 24px 0 24px;
-  margin: 0 auto 0 auto;
+  padding: 0 24px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.flexCentered {
-  display: flex;
-  align-items: center;
-}
-
 .body {
   max-width: 1248px;
-  padding: 0 48px 0 48px;
-  margin: 0 auto 0 auto;
+  padding: 0 48px;
+  margin: 0 auto;
 
   @media (max-width: 768px) {
-    padding: 0 24px 0 24px;
+    padding: 0 24px;
   }
 }
 
 .bodyContent {
-  padding: 88px 0px 48px 0px;
+  padding: 88px 0 48px;
   max-width: 768px;
 }
 
@@ -57,7 +52,7 @@
   padding: 24px 24px 24px 48px;
 
   @media (max-width: 768px) {
-    padding: 0px 0px 0px 24px;
+    padding: 0 0 0 24px;
   }
 }
 
@@ -90,7 +85,7 @@
 }
 
 .actionsMobile {
-  padding: 24px 24px 72px 24px;
+  padding: 24px 24px 72px;
   display: none;
 
   @media (max-width: 768px) {
@@ -101,12 +96,12 @@
 .bento {
   width: 100%;
   max-width: 1440px;
-  padding: 0 24px 48px 24px;
-  margin: 0 auto 0 auto;
+  padding: 0 24px 48px;
+  margin: 0 auto;
 }
 
 .bentoRow {
-  padding: 0px 12px 0px 12px;
+  padding: 0 12px;
   display: flex;
   width: 100%;
   flex-direction: row;
@@ -118,7 +113,7 @@
   }
 
   @media (max-width: 768px) {
-    padding: 0px;
+    padding: 0;
   }
 }
 
@@ -132,7 +127,7 @@
 
   @media (max-width: 768px) {
     width: 100%;
-    padding: 0px;
+    padding: 0;
     margin-top: 24px;
   }
 }
@@ -143,7 +138,7 @@
 
   @media (max-width: 768px) {
     width: 100%;
-    padding: 0px;
+    padding: 0;
     margin-top: 24px;
   }
 }

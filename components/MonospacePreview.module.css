@@ -1,7 +1,7 @@
 .root {
   font-size: var(--type-scale-fixed-tiny);
   font-family: var(--font-family-mono);
-  box-shadow: var(--theme-modal);
+  box-shadow: var(--theme-box-shadow-modal);
   opacity: 0.4;
 }
 
@@ -14,7 +14,7 @@
 
 .title {
   background: var(--theme-foreground);
-  padding: 2px 4px 2px 4px;
+  padding: 2px 4px;
   color: var(--theme-text);
   text-transform: uppercase;
   display: flex;
@@ -29,11 +29,12 @@
 
 .right {
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .children {
   background: var(--theme-foreground-secondary);
-  padding: 2px 4px 2px 4px;
+  padding: 2px 4px;
   color: var(--theme-text);
   overflow-wrap: break-word;
   white-space: pre-wrap;

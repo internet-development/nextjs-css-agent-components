@@ -52,6 +52,7 @@ export const TEMPLATE_EXAMPLES_COMPONENTS = [
   {
     name: 'Components ➝ button, gradient border',
     href: '/examples/components/gradient-button',
+    label: 'Gradient border button',
   },
   {
     name: 'Components ➝ inline loaders',
@@ -77,6 +78,7 @@ export const TEMPLATE_EXAMPLES_COMPONENTS = [
   {
     name: 'Components ➝ documentation I',
     href: '/examples/components/documentation-1',
+    label: 'Documentation I',
   },
   {
     name: 'Components ➝ lockscreen, calendar',
@@ -177,34 +179,42 @@ export const TEMPLATE_EXAMPLES_COMPONENTS = [
   {
     name: 'Components ➝ search concept I',
     href: '/examples/components/search-1',
+    label: 'Search concept I',
   },
   {
     name: 'Components ➝ search concept II',
     href: '/examples/components/search-2',
+    label: 'Search concept II',
   },
   {
     name: 'Components ➝ search concept III',
     href: '/examples/components/search-3',
+    label: 'Search concept III',
   },
   {
     name: 'Components ➝ search results concept IV',
     href: '/examples/components/search-4',
+    label: 'Search results concept IV',
   },
   {
     name: 'Components ➝ search lockscreen',
     href: '/examples/components/search-lockscreen',
+    label: 'Search lockscreen',
   },
   {
     name: 'Components ➝ search lockscreen results',
     href: '/examples/components/search-lockscreen-results',
+    label: 'Search lockscreen results',
   },
   {
     name: 'Components ➝ search perplexity agent',
     href: '/examples/components/search-perplexity-agent',
+    label: 'Search Perplexity agent',
   },
   {
     name: 'Components ➝ search perplexity agent calendar',
     href: '/examples/components/search-perplexity-agent-calendar',
+    label: 'Search Perplexity agent calendar',
   },
   {
     name: 'Components ➝ windows',

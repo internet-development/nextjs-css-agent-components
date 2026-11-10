@@ -1,15 +1,14 @@
 .modal {
-  -webkit-appearance: none;
   box-shadow: var(--theme-box-shadow-modal);
   background: var(--theme-background);
   border-radius: 4px;
   position: absolute;
-  padding: 12px 0 12px 0;
+  padding: 12px 0;
 }
 
 .hamburgerModal {
   position: absolute;
-  padding: 128px 0px;
+  padding: 128px 0;
   text-align: left;
   height: calc(-48px + 100dvh);
   top: 48px;
@@ -25,10 +24,6 @@
   }
 }
 
-.hamburgerModalClosing {
-  animation-direction: alternate;
-}
-
 @keyframes slideInAnimation {
   from {
     transform: translateX(-100%);
@@ -40,7 +35,6 @@
 }
 
 .childModal {
-  -webkit-appearance: none;
   box-shadow: var(--theme-box-shadow-modal);
   background: var(--theme-background);
   border-radius: 4px;
@@ -63,7 +57,7 @@
 }
 
 .divider {
-  margin: 12px auto 12px auto;
+  margin: 12px auto;
   width: 95%;
   display: block;
   height: 1px;
@@ -82,7 +76,7 @@
   color: var(--theme-text);
   letter-spacing: 0.2px;
   font-weight: 600;
-  padding: 12px 24px 12px 24px;
+  padding: 12px 24px;
   cursor: pointer;
   user-select: none;
   transition: 200ms ease all;
@@ -97,7 +91,6 @@
 }
 
 .errorModal {
-  -webkit-appearance: none;
   box-shadow: var(--theme-box-shadow-modal);
   background: var(--theme-background);
   border-radius: 4px;
@@ -116,7 +109,7 @@
 .errorModalRight {
   min-width: 10%;
   width: 100%;
-  padding: 2px 0px 0px 16px;
+  padding: 2px 0 0 16px;
   line-height: 1.5;
   font-size: var(--type-scale-fixed-small);
 }
@@ -137,13 +130,12 @@
 
 .wideFlexibleModalColumn {
   width: 50%;
-  display: inline-block;
 }
 
 .wideFlexibleModalColumnItem {
   display: block;
   font-size: var(--type-scale-fixed-tiny);
-  padding: 4px 16px 4px 16px;
+  padding: 4px 16px;
   color: var(--theme-text);
   text-decoration: none;
 

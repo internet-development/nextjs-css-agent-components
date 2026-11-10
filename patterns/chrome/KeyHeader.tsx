@@ -21,6 +21,8 @@ export default function KeyHeader(props: KeyHeaderProps) {
     return <nav className={styles.root} />;
   }
 
+  const onMenu = () => modals.open(ModalNavigationTemplate, { viewer: props.viewer, parentId: 'site-navigation-button' });
+
   return (
     <nav className={styles.root}>
       <section className={styles.left}>
@@ -28,7 +30,15 @@ export default function KeyHeader(props: KeyHeaderProps) {
           className={styles.item}
           data-detector-ignore-navigation
           id="site-navigation-button"
-          onClick={() => modals.open(ModalNavigationTemplate, { viewer: props.viewer, parentId: 'site-navigation-button' })}
+          onClick={onMenu}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onMenu();
+            }
+          }}
+          role="button"
+          tabIndex={0}
         >
           Menu
         </span>
@@ -36,6 +46,7 @@ export default function KeyHeader(props: KeyHeaderProps) {
 
       <section className={styles.stretch}>
         <input
+          aria-label="API key"
           autoComplete="off"
           className={styles.input}
           type="password"

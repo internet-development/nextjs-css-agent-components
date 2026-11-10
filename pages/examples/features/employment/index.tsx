@@ -1,5 +1,5 @@
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
 import * as Utilities from '@common/utilities';
 
@@ -7,17 +7,15 @@ import ActionItem from '@elements/marks/ActionItem';
 import Button from '@components/Button';
 import Checkbox from '@components/Checkbox';
 import Cookies from '@modules/cookies';
-import Content from '@elements/layouts/Content';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import Input from '@elements/controls/Input';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import MonospacePreview from '@components/MonospacePreview';
 import Page from '@patterns/chrome/Page';
 import TextArea from '@elements/controls/TextArea';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 import ThreeColumnAppLayout from '@elements/layouts/ThreeColumnAppLayout';
 
-import { P } from '@elements/type';
 import { FormHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 
 const DOCUMENT_TYPE = `EMPLOYEE_AGREEMENT`;
@@ -45,13 +43,8 @@ function ExampleEmploymentDocuments(props) {
         }}
       />
       <FormHeading style={{ marginTop: 64 }}>Employee agreements</FormHeading>
-      <FormParagraph>
-        This is an example application using production data to manage, edit, and view the employee agreement templates for the Interent Development Studio Company ("INTDEV").
-      </FormParagraph>
-      <FormParagraph>
-        Each employee agreement gets a unique page with a unique ID that is only discoverable if you share it. Although given that this is an employee agreement, you may not want
-        to share it unless you're asking for an audit.
-      </FormParagraph>
+      <FormParagraph>This is an example application using production data to manage, edit, and view the employee agreement templates for the Interent Development Studio Company ("INTDEV").</FormParagraph>
+      <FormParagraph>Each employee agreement gets a unique page with a unique ID that is only discoverable if you share it. Although given that this is an employee agreement, you may not want to share it unless you're asking for an audit.</FormParagraph>
       <Button
         onClick={async () => {
           const domain = Utilities.getDomainFromEmailWithoutAnySubdomain(props.viewer.email);
@@ -129,7 +122,7 @@ function ExampleEmploymentDocuments(props) {
                 return;
               }
 
-              const response = await Queries.onDeleteDocumentById({ id: each.id, key });
+              await Queries.onDeleteDocumentById({ id: each.id, key });
               const domain = Utilities.getDomainFromEmailWithoutAnySubdomain(props.viewer.email);
               const results = await Queries.onRefreshDocuments({ key, type: DOCUMENT_TYPE, domain });
               if (!results) {
@@ -155,11 +148,7 @@ function ExampleEmploymentDocuments(props) {
   const employmentAgreementURL = currentDocument ? `/examples/features/employment/${currentDocument.id}` : '#';
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ employment agreements"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/employment"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ employment agreements" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/employment">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <ThreeColumnAppLayout sidebar={sidebar} details={details}>
         {updates && currentDocument ? (

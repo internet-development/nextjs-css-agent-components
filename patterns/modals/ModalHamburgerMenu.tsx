@@ -6,7 +6,7 @@ import Link from 'next/link';
 import OutsideElementEvent from '@runtime/detectors/OutsideElementEvent';
 
 import { H4 } from '@elements/type';
-import { CommonModalProps, ModalComponent, useModals } from '@runtime/modals/ModalContext';
+import { ModalComponent } from '@runtime/modals/ModalContext';
 
 export interface ModalHamburgerMenuProps {
   content: {

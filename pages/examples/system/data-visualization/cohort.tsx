@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import CohortChart from '@elements/charts/CohortChart';
@@ -9,7 +8,7 @@ import Navigation from '@patterns/chrome/Navigation';
 import Page from '@patterns/chrome/Page';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = [
   { group: 'A', variable: 'v1', value: 80 },
@@ -35,19 +34,12 @@ function ExampleSystemDataVisualizationCohortChart(props) {
   const paragraphStyle = { marginTop: `1rem`, paddingRight: '2px', maxWidth: 768 };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ cohort"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/cohort"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ cohort" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/system/data-visualization/cohort">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="cohort" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Cohort</H2>
-          <P style={paragraphStyle}>
-            Cohort chart visualization is a method of graphically representing numerical data where the value of each data point is indicated using colors. It can help visualize
-            data distribution across different groups and variables.
-          </P>
+          <P style={paragraphStyle}>Cohort chart visualization is a method of graphically representing numerical data where the value of each data point is indicated using colors. It can help visualize data distribution across different groups and variables.</P>
         </div>
 
         <div style={infoStyles}>

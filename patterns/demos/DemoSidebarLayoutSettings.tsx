@@ -2,7 +2,7 @@ import styles from '@patterns/demos/DemoSidebarLayout.module.css';
 
 import * as React from 'react';
 
-import { H1, H2, H3, H4, Lead, SubLead, P, Title, Text, SubTitle, SubText, UnitLabel } from '@elements/type';
+import { SubTitle } from '@elements/type';
 
 const Item = (props) => {
   let style = {};
@@ -18,24 +18,6 @@ const Item = (props) => {
         <figure className={styles.square} style={squareStyle}>
           ✦
         </figure>
-      </span>
-      <span className={styles.right}>{props.children}</span>
-    </li>
-  );
-};
-
-const SubItem = (props) => {
-  let style = {};
-  let squareStyle = {};
-  if (props.active) {
-    style = { opacity: 1 };
-    squareStyle = { background: `var(--theme-border)` };
-  }
-
-  return (
-    <li className={styles.subItem} style={style}>
-      <span className={styles.left}>
-        <figure className={styles.subSquare} style={squareStyle}></figure>
       </span>
       <span className={styles.right}>{props.children}</span>
     </li>

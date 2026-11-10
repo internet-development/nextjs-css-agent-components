@@ -10,7 +10,7 @@
 .layout {
   max-width: 1008px;
   width: 100%;
-  margin: 0 auto 0 auto;
+  margin: 0 auto;
   box-shadow: 0 0 0 1px var(--theme-border);
 }
 
@@ -21,7 +21,7 @@
 }
 
 .spacer {
-  padding: 0 8px 0 8px;
+  padding: 0 8px;
   display: inline-block;
 }
 
@@ -32,11 +32,11 @@
 
 .section {
   border-bottom: 1px solid var(--theme-border);
-  padding: 12px 12px 24px 12px;
+  padding: 12px 12px 24px;
   font-family: 'SFMonoSquare-Regular';
 
   &:last-child {
-    border-bottom: 0px solid var(--theme-border);
+    border-bottom: 0;
   }
 }
 

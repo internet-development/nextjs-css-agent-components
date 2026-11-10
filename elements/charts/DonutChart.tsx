@@ -2,11 +2,11 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const DonutChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
 
   const drawChart = (width) => {
-    if (!d3Container.current || width <= 0) return;
+    if (!d3Container.current || !props.data || width <= 0) return;
 
     const svg = d3.select(d3Container.current);
     svg.selectAll('*').remove(); // Clear the SVG content before drawing
@@ -24,42 +24,41 @@ const DonutChart = (props) => {
       .value((d) => d.value)
       .sort(null);
 
-    const path = svg
+    const arcs = pie(props.data);
+
+    svg
       .append('g')
       .attr('transform', `translate(${width / 2}, 200)`) // Center the donut chart
       .selectAll('path')
-      .data(pie(props.data))
+      .data(arcs)
       .enter()
       .append('path')
       .attr('d', arc)
       .attr('fill', (d) => d.data.color);
 
-    // Optional: Add labels to the donut slices
-    const label = d3
-      .arc()
-      .outerRadius(radius)
-      .innerRadius(radius - donutWidth);
-
+    // Labels sit at the centroid of each slice
     svg
       .append('g')
       .attr('transform', `translate(${width / 2}, 200)`)
       .selectAll('text')
-      .data(pie(props.data))
+      .data(arcs)
       .enter()
       .append('text')
-      .attr('transform', (d) => `translate(${label.centroid(d)})`)
+      .attr('transform', (d) => `translate(${arc.centroid(d)})`)
       .attr('dy', '0.35em')
       .text((d) => d.data.value)
       .style('text-anchor', 'middle')
-      .style('font-size', '12px');
+      .style('font-size', 'var(--type-scale-fixed-tiny)');
   };
 
   React.useEffect(() => {
-    setContainerWidth(d3Container.current.clientWidth);
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

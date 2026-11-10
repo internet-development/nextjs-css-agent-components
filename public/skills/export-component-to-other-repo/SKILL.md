@@ -51,7 +51,7 @@ Even if you only want one component, you usually need to copy the whole `:root` 
   - Blue ramp: `--color-blue-{10..100}` plus `-1`, `-2`, `-5` opacity variants.
   - Black-daybreak: `--color-black-daybreak-100`, `--color-black-daybreak-100-4`.
   - Graph tokens: `--theme-graph-positive`, `--theme-graph-positive-subdued`, `--theme-graph-netural` (yes, that spelling — preserve it), `--theme-graph-negative`, `--theme-graph-negative-subdued`.
-- All five `body.theme-*` blocks: `theme-light`, `theme-dark`, `theme-daybreak`, `theme-blue`, `theme-neon-green`. Each redefines the semantic tokens (`--theme-background`, `--theme-background-overlay`, `--theme-background-box-{top,front,side}`, `--theme-foreground`, `--theme-foreground-secondary`, `--theme-text`, `--theme-border`, `--theme-border-box`, `--theme-border-subdued`, `--theme-button`, `--theme-button-text`, `--theme-primary`, `--theme-input-active`, `--theme-success`, `--theme-success-subdued`, `--theme-error`, `--theme-error-subdued`, `--theme-box-shadow-modal`, `--theme-box-shadow-button`, `--theme-box-shadow-button-hover`) and the matching `::-webkit-scrollbar` rules.
+- All five `body.theme-*` blocks: `theme-light`, `theme-dark`, `theme-daybreak`, `theme-blue`, `theme-neon-green`. Each redefines the semantic tokens (`--theme-background`, `--theme-background-overlay`, `--theme-background-box-{top,front,side}`, `--theme-foreground`, `--theme-foreground-secondary`, `--theme-text`, `--theme-border`, `--theme-border-box`, `--theme-border-subdued`, `--theme-button`, `--theme-button-text`, `--theme-primary`, `--theme-input-active`, `--theme-success`, `--theme-success-subdued`, `--theme-error`, `--theme-error-subdued`, `--theme-box-shadow-modal`, `--theme-box-shadow-button`, `--theme-box-shadow-button-hover`). The themed `::-webkit-scrollbar` rules live once in a separate `body { ... }` block that reads `--theme-foreground` / `--theme-foreground-secondary`; copy it too.
 - The `<body>` in the target's document/html shell must get `className="theme-light"` (or whichever theme is the default) so the tokens resolve. In Next Pages Router, this lives in `pages/_document.tsx` (`<body className="theme-light">`). In App Router, set it on `<body>` in `app/layout.tsx`.
 
 If the target only ever needs one theme, you can copy just that one `body.theme-*` block — but copy the full raw palette regardless, because the semantic tokens reference it.
@@ -182,10 +182,10 @@ If the target has no path aliases, prefer relative imports rather than introduci
 When pasting the CSS, do not "tidy" any of these:
 
 - `min-height: calc(100dvh - 48px)` — the 48 is the Navigation row height; keep it (or remove the `- 48px` only if the target has no top nav).
-- `padding: 64px 24px 64px 24px` (ThinAppLayout/AppLayout) — keep both axes explicit.
+- `padding: 64px 24px` (ThinAppLayout/AppLayout) — 64px vertical, 24px horizontal.
 - `max-width: 512px` (ThinAppLayout) and `max-width: 768px` (AppLayout) — the breakpoint and the layout width are the same number on purpose.
-- `min-height: 48px`, `padding: 4px 24px 4px 24px`, `border-radius: 8px`, `font-weight: 600`, `letter-spacing: 0.2px` (Button).
-- `height: 48px`, `padding: 0 16px 0 16px`, `border-radius: 4px`, `box-shadow: 0 0 0 1px var(--theme-border)` and the focus ring `box-shadow: 0 0 0 1px var(--theme-border), 0 0 0 4px var(--theme-input-active)` (Input).
+- `min-height: 48px`, `padding: 4px 24px`, `border-radius: 8px`, `font-weight: 600`, `letter-spacing: 0.2px`, `box-sizing: border-box` (Button, including its `.loader` and `.visual` states).
+- `height: 48px`, `padding: 0 16px`, `border-radius: 4px`, `box-shadow: 0 0 0 1px var(--theme-border)` and the focus ring `box-shadow: 0 0 0 1px var(--theme-border), 0 0 0 4px var(--theme-input-active)` (Input).
 - `font-size: var(--type-scale-fixed-label)` (10px), `padding: 4px 8px 2px 8px`, `text-transform: uppercase` (SmallButton — note the asymmetric vertical padding, that is intentional).
 - `transition: 200ms ease all` (universal) — do not change duration or easing.
 - `@media (max-width: 768px)` — the only breakpoint. Don't substitute `max-width: 767px` or `min-width: 769px` flips.

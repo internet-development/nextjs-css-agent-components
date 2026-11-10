@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-
 import styles from '@elements/controls/TextArea.module.css';
 
+import * as React from 'react';
+
 function TextArea(props) {
-  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
+  const textAreaRef = React.useRef<HTMLTextAreaElement | null>(null);
 
   const resizeTextArea = () => {
     if (!textAreaRef.current) {
@@ -14,14 +14,17 @@ function TextArea(props) {
     textAreaRef.current.style.height = `${textAreaRef.current.scrollHeight}px`;
   };
 
-  useEffect(() => {
-    resizeTextArea();
-
+  React.useEffect(() => {
     window.addEventListener('resize', resizeTextArea);
     return () => {
       window.removeEventListener('resize', resizeTextArea);
     };
   }, []);
+
+  // Re-measure whenever a controlled value changes from outside (e.g. a document is loaded), not only on user input.
+  React.useLayoutEffect(() => {
+    resizeTextArea();
+  }, [props.value]);
 
   return (
     <textarea

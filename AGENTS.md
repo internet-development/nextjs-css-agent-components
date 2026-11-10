@@ -19,6 +19,8 @@ Requires Node.js `>=22` (see `engines` in `package.json`).
 - `npm run format` — Prettier write across `**/*.{tsx,ts,js,css,json,md}`
 - `npm run format:check` — Prettier check (reports unformatted files without writing)
 
+The only files `format:check` still reports are ones that should stay as they are: vendored `modules/aes.js`, Next-managed `next-env.d.ts` and `tsconfig.json`, and the two `public/skills/*/SKILL.md` files (Prettier would rewrite their code samples, including appending `;` to a JSX fragment). Format the paths you touched (`npx prettier --write <paths>`) rather than running `npm run format` across the repo.
+
 There is no test runner and no linter configured. The only build-time gate is `next build`, which typechecks the whole `tsconfig.json` project with the local TypeScript 7 `tsc` CLI. TypeScript 7 has no JavaScript compiler API, so tools that need it (`ts-node`, language-service plugins such as the `next` entry in `tsconfig.json`) do not run against it. Don't add a test runner or ESLint config without being asked.
 
 Version-matched Next.js docs ship in `node_modules/next/dist/docs/`; prefer them over remembered APIs. `agentRules: false` in `next.config.ts` keeps `next dev` from rewriting this file.
@@ -26,14 +28,14 @@ Version-matched Next.js docs ship in `node_modules/next/dist/docs/`; prefer them
 ## Top-level layout
 
 ```
-app/                    Minimal app-router scaffolding (the `/` landing page, head, layout, manifest, robots, sitemap)
+app/                    Minimal app-router scaffolding (the `/` landing page, layout, manifest, robots, sitemap)
 pages/                  Pages router — this is where routes live (pages/_app.tsx, pages/examples/**)
 pages/api/              API routes (currently `index.ts`, `aes.ts`)
 pages/examples/         Live demo gallery for every component (animations, components, empty, features, fonts, system)
 elements/               TIER 1 — atoms. Files import zero other in-repo components.
 elements/icons/         Inline SVG icons (currentColor, props-spread). Includes social/.
 elements/type/          Typography (H1..H5, Lead, P, Title, Text, SubText, …) + form typography
-elements/controls/      Input, TextArea, Loader (form controls with no deps)
+elements/controls/      Input, TextArea, Loader, InlineLoader, GradientButton (controls with no deps)
 elements/marks/         Tag, ActionItem, SmallButton, SignatureBox (small inline document UI)
 elements/layouts/       Page/region layout shells (Thin, Wide, Grid, TwoColumn*, Dashboard*, …)
 elements/sections/      Full-height / half-height / horizontal section wrappers
@@ -42,10 +44,11 @@ elements/charts/        D3 chart components
 elements/visuals/       FlippableTiltCard, Isometric*, ImageBlock, Video, ToolbarControlsFixed, …
 elements/motion/        TextSwapper (React-driven motion)
 elements/diagrams/      ArrowLine and friends
-elements/shells/        DefaultLayout, DefaultMetaTags, AnyTextHeader, ListItem, the two logos
-components/             TIER 2 — molecules. Compose tier-1 atoms. Flat, 12 components.
+elements/shells/        DefaultLayout, AnyTextHeader, ListItem, the two logos
+components/             TIER 2 — molecules. Compose tier-1 atoms. Flat, 13 components.
                         (Button, Checkbox, Select, Table, Footer, FormUpload, MonospacePreview,
-                         BlockFade, FadeManager, CheckmarkItem, FormChangePassword, FormSettingsPrivacy)
+                         BlockFade, FadeManager, CheckmarkItem, FormChangePassword, FormSettingsPrivacy,
+                         ThinAppLayoutHeader)
 patterns/               TIER 3 — organisms. Page-level units composed from atoms + molecules.
 patterns/chrome/        Navigation, KeyHeader, HamburgerMenuButton, Page, Providers
 patterns/modals/        All concrete modal components (ModalAuthentication, ModalNavigationV2, …)
@@ -75,7 +78,7 @@ The component model is **Elements → Components → Patterns** (the standard de
 **Implications:**
 
 - A Tier-1 file may **never** import from `@components/`, `@patterns/`, or another Tier-1 component file. It may import from `@common/`, `@modules/`, `@runtime/`, and pure utilities/hooks. (Importing from `@runtime/` is allowed but rare.)
-- A Tier-2 file may import from `@elements/`, `@common/`, `@modules/`, `@runtime/`. Not from `@components/` siblings or `@patterns/`.
+- A Tier-2 file may import from `@elements/`, `@common/`, `@modules/`, `@runtime/`. Not from `@components/` siblings or `@patterns/`. Existing exceptions: `Footer`, `FormChangePassword`, and `FormSettingsPrivacy` compose `Button`; `Table` and `FormSettingsPrivacy` compose `Checkbox`. Don't add new ones.
 - A Tier-3 file may import from `@elements/`, `@components/`, `@patterns/` siblings, `@common/`, `@modules/`, `@runtime/`.
 - If you find yourself wanting a Tier-1 file to import a Tier-2 (or higher), the file is misplaced — promote it to the right tier.
 
@@ -135,7 +138,7 @@ Switching is done by toggling the body class — see `Utilities.onHandleThemeCha
 1. **Raw color palette** under `html, body { ... }` — `--color-black-100`, `--color-gray-90`, `--color-blue-60`, `--color-daybreak-70`, `--color-neon-green-80`, etc., with opacity variants suffixed `-1`, `-2`, `-3`, `-4` (= 0.1, 0.2, 0.3, 0.4 alpha) and `-5` (= 0.5).
 2. **Semantic theme tokens** redefined inside each `body.theme-*` block — `--theme-background`, `--theme-background-overlay`, `--theme-background-box-{top,front,side}`, `--theme-foreground`, `--theme-foreground-secondary`, `--theme-text`, `--theme-border`, `--theme-border-box`, `--theme-border-subdued`, `--theme-button`, `--theme-button-text`, `--theme-primary`, `--theme-input-active`, `--theme-success`, `--theme-success-subdued`, `--theme-error`, `--theme-error-subdued`, `--theme-box-shadow-modal`, `--theme-box-shadow-button`, `--theme-box-shadow-button-hover`, plus graph tokens (`--theme-graph-positive`, `--theme-graph-negative`, etc.).
 
-**Rule:** components reference semantic tokens (`var(--theme-text)`, `var(--theme-border)`), never raw colors directly. Raw colors only get used inside the theme-token redefinitions in `global.css`. If you need a new semantic token, add it to **all five** theme blocks.
+**Rule:** components reference semantic tokens (`var(--theme-text)`, `var(--theme-border)`), never raw colors directly. Raw colors only get used inside the theme-token redefinitions in `global.css` (art-directed demos such as the lock screens are the exception). If you need a new semantic token, add it to **all five** theme blocks. Every `var(--…)` you reference must exist: an undefined custom property silently drops the declaration. The themed scrollbar is styled once on `body` and reads `--theme-foreground` / `--theme-foreground-secondary`.
 
 ## Typography scale
 
@@ -177,24 +180,25 @@ Read several files in the relevant tier before adding one. The patterns are:
 5. **Spread `{...props}` onto the underlying element** when the component is a thin wrapper (typography, `Input`). Pass `style`, `onClick`, `disabled`, `href` through explicitly when the component branches on them (`Button`, `SmallButton`).
 6. **Anchors vs buttons**: components like `Button`, `SmallButton`, `P`, `Text`, `SubText` switch to `<a>` when `props.href` is present. Replicate this pattern.
 7. **Inline `style` prop is the spacing escape hatch.** `marginTop: 16/24/48`, `width: '100%'` etc. are passed inline rather than added as new CSS rules. See `pages/examples/components/forms.tsx`. Prefer this over creating one-off classes.
-8. **No emojis in code or comments** unless the user asks. (The example constants file uses `➝` arrows — that's content, not commentary.)
-9. **`classNames(...)` helper** lives in `common/utilities.ts`. Use it instead of pulling in `clsx`/`classnames`.
+8. **Keyboard access without restyling.** Clickable `span`/`div` controls (Navigation items, `ActionItem` with `onClick`, modal menu items) carry `role="button"`, `tabIndex={0}`, and Enter/Space handling rather than being converted to `<button>`, so their styling is untouched. Follow that pattern for new ones.
+9. **No emojis in code or comments** unless the user asks. (The example constants file uses `➝` arrows — that's content, not commentary.)
+10. **`classNames(...)` helper** lives in `common/utilities.ts`. Use it instead of pulling in `clsx`/`classnames`.
 
 ## CSS conventions
 
 - **Vanilla CSS only — no preprocessor.** SASS is intentionally not a dependency. Use **native CSS nesting** (the `&` selector) for hover/focus/visited/media-nested rules; Next.js compiles it via Lightning CSS without any plugins. SCSS-only syntax (`$vars`, `@import`, `@mixin`, `@include`, `@extend`, `//` comments, `#{}` interpolation) must not be reintroduced. Use `var(--token)` for variables and `/* ... */` for comments.
 - **Modules only** for component styles (`.module.css`). Globals live in `global.css` and `animations.css`.
-- **`box-sizing: border-box` everywhere.** The reset block in `global.css` already sets it on every element.
+- **`box-sizing: border-box` everywhere.** The reset block in `global.css` sets it on the listed block and text elements, but not on `input`, `button`, `select`, `textarea`, `img`, or `svg`; components that style those set `box-sizing: border-box` themselves (see `Input.module.css`, `Button.module.css`).
 - **Spacing grid is multiples of 4.** Common values: `4, 8, 12, 16, 24, 32, 48, 64`. Don't introduce odd numbers without reason.
 - **Border radii** are typically `4px` (chips, inputs, small buttons, modal frames) or `8px` (buttons). Match the surrounding component.
 - **Borders** are 1px and use `var(--theme-border)` or `var(--theme-border-subdued)`. Some components use `box-shadow: 0 0 0 1px var(--theme-border)` instead of `border: 1px solid` so the border doesn't change layout — both are in use; match the file you are editing.
-- **Transitions**: `transition: 200ms ease all`. This shows up on Button, Navigation items, Input focus, Footer items, etc. Use this exact value unless you have a reason.
-- **Breakpoints**: the only breakpoint in active use is `@media (max-width: 768px)`. Some Navigation also uses `max-width: 960px`. Don't invent new breakpoints.
+- **Transitions**: `transition: 200ms ease all`. This shows up on Button, Navigation items, Input focus, Footer items, etc. Use this exact value unless you have a reason (deliberate motion such as the card and isometric animations uses its own easing).
+- **Breakpoints**: the standard breakpoint is `@media (max-width: 768px)`. `max-width: 960px` is used by Navigation, a few layouts, and modals. A handful of existing layouts and demos also use `480px`, `1024px`, `1248px`, or `1440px`. Don't invent new breakpoints.
 - **Layouts use `100dvh`**: full-height shells use `min-height: calc(100dvh - 48px)` (the 48 accounts for the Navigation row). See `elements/layouts/AppLayout.module.css`, `ThinAppLayout.module.css`, `GridLayout.module.css`.
 - **`AppLayout`** is `max-width: 768px`, `padding: 64px 24px`, side borders that disappear under 768px.
 - **`ThinAppLayout`** is the same shape with `max-width: 512px`. The "thin" form factor is the canonical form layout.
 - **Buttons**: `min-height: 48px`, `padding: 4px 24px`, `border-radius: 8px`, `font-size: var(--type-scale-fixed-small)`, `font-weight: 600`, `letter-spacing: 0.2px`, `transition: 200ms ease all`. See `components/Button.module.css`.
-- **Inputs**: `height: 48px`, `padding: 0 16px`, `border-radius: 4px`, `font-size: var(--type-scale-fixed-medium)`, `box-shadow: 0 0 0 1px var(--theme-border)`, focus adds an extra `0 0 0 4px var(--theme-input-active)` ring. See `elements/controls/Input.module.css`.
+- **Inputs**: `height: 48px`, `padding: 0 16px`, `border-radius: 4px`, `font-size: var(--type-scale-fixed-medium)`, `box-shadow: 0 0 0 1px var(--theme-border)`, focus adds an extra `0 0 0 4px var(--theme-input-active)` ring. See `elements/controls/Input.module.css`. Visually hidden native controls (`Checkbox`, `Select`, `FormUpload`) stay focusable and show the same ring on their visible element via `:has(:focus-visible)`.
 - **Small buttons**: `font-size: var(--type-scale-fixed-label)` (10px), `padding: 4px 8px 2px 8px`, uppercase, `border-radius: 4px`, `border: 1px solid var(--theme-border)`. See `elements/marks/SmallButton.module.css`.
 - **Navigation**: 48px row, `box-shadow: 0 1px 0 0 var(--theme-border)` underline, left/right cells `min-width: 240px`, items uppercase with `letter-spacing: 0.2px`, `font-weight: 600`, `font-size: var(--type-scale-fixed-tiny)`.
 

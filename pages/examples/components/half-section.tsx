@@ -14,11 +14,7 @@ import { H1, Lead } from '@elements/type';
 
 function ExampleHalfLanding(props) {
   return (
-    <Page
-      title="wireframes.internet.dev ➝ components ➝ half section"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/components/half-section"
-    >
+    <Page title="wireframes.internet.dev ➝ components ➝ half section" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/components/half-section">
       <Navigation />
       <SectionHalfHeight>
         <Content>

@@ -12,7 +12,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 12px 0 12px;
+  padding: 0 12px;
   -webkit-appearance: none;
   box-shadow: 1px 0 0 0 var(--theme-border);
   transition: 200ms ease width;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 12px 0 12px;
+  padding: 0 12px;
 
   @media (max-width: 768px) {
     display: none;
@@ -46,7 +46,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 12px 0 12px;
+  padding: 0 12px;
   -webkit-appearance: none;
   box-shadow: -1px 0 0 0 var(--theme-border);
 
@@ -63,7 +63,7 @@
   text-transform: uppercase;
   letter-spacing: 0.2px;
   font-weight: 600;
-  padding: 0 12px 0 12px;
+  padding: 0 12px;
   cursor: pointer;
   user-select: none;
   transition: 200ms ease all;

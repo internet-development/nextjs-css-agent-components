@@ -1,7 +1,6 @@
 import styles from '@patterns/modals/Modals.module.css';
 
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import DemoIndex from '@patterns/demos/DemoIndex';
 import OutsideElementEvent from '@runtime/detectors/OutsideElementEvent';

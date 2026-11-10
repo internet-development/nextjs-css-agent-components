@@ -1,8 +1,6 @@
-import * as Constants from '@common/constants';
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
-import * as Utilities from '@common/utilities';
 
 import Button from '@components/Button';
 import Cookies from '@modules/cookies';
@@ -14,7 +12,7 @@ import ModalError from '@patterns/modals/ModalError';
 import MonospacePreview from '@components/MonospacePreview';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 
 import { FormHeading, FormParagraph, InputLabel } from '@elements/type/forms';
 import { useModals } from '@runtime/modals/ModalContext';
@@ -34,11 +32,7 @@ function ExampleFilesS3(props) {
   };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ files S3"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/files-s3"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ files S3" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/files-s3">
       <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
 
       <ThinAppLayout>
@@ -103,10 +97,7 @@ function ExampleFilesS3(props) {
         })}
 
         <FormHeading style={{ marginTop: 64 }}>Upload (AWS S3)</FormHeading>
-        <FormParagraph>
-          Uses Amazon S3 as the destination for your hosted object. The following steps represent whether or not you have permissions to upload a file. To upload a file you need to
-          be part of an organization and have been granted permissions.
-        </FormParagraph>
+        <FormParagraph>Uses Amazon S3 as the destination for your hosted object. The following steps represent whether or not you have permissions to upload a file. To upload a file you need to be part of an organization and have been granted permissions.</FormParagraph>
 
         <InputLabel style={{ marginTop: 24 }}>Domain (optional)</InputLabel>
         <Input autoComplete="off" onChange={(e) => setDomain(e.target.value)} style={{ marginTop: 8 }} type="text" value={domain} />
@@ -119,6 +110,12 @@ function ExampleFilesS3(props) {
             if (!response) {
               onError('Something went wrong');
               setUploading(false);
+              return;
+            }
+
+            if (response.error) {
+              setUploading(false);
+              onError(response.error);
               return;
             }
 

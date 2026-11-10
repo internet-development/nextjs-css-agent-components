@@ -13,10 +13,16 @@ const FlippableTiltCard = (props) => {
       return;
     }
 
-    const handleMouseMove = (e) => {
+    let frameId = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const applyTilt = () => {
+      frameId = 0;
+
       const { width, height, left, top } = card.getBoundingClientRect();
-      const x = e.clientX - left;
-      const y = e.clientY - top;
+      const x = pointerX - left;
+      const y = pointerY - top;
       const centerX = width / 2;
       const centerY = height / 2;
       const rotateX = ((y - centerY) / centerY) * -32;
@@ -26,7 +32,21 @@ const FlippableTiltCard = (props) => {
       card.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.2)`;
     };
 
+    const handleMouseMove = (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(applyTilt);
+      }
+    };
+
     const handleMouseLeave = () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
+      }
+
       card.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1)';
       card.style.transition = '400ms ease all';
     };
@@ -35,10 +55,18 @@ const FlippableTiltCard = (props) => {
     card.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+
       card.removeEventListener('mousemove', handleMouseMove);
       card.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, []);
+
+  const onToggle = () => {
+    setFlipped((value) => !value);
+  };
 
   let style = {};
   if (flipped) {
@@ -49,9 +77,15 @@ const FlippableTiltCard = (props) => {
     <div ref={cardRef} className={styles.spacing}>
       <div
         className={styles.card}
-        onClick={() => {
-          setFlipped(!flipped);
+        onClick={onToggle}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onToggle();
+          }
         }}
+        role="button"
+        tabIndex={0}
       >
         <div className={styles.face} style={style}>
           <div className={styles.back}>{props.backElement}</div>

@@ -1,7 +1,6 @@
 import styles from '@patterns/modals/Modals.module.css';
 
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import DemoColorPicker from '@patterns/demos/DemoColorPicker';
 import OutsideElementEvent from '@runtime/detectors/OutsideElementEvent';
@@ -18,6 +17,6 @@ const ModalColorPicker: ModalComponent = (props) => {
       </OutsideElementEvent>
     </div>
   );
-}
+};
 
 export default ModalColorPicker;

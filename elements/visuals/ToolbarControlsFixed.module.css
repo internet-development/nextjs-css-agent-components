@@ -3,17 +3,16 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 0 24px 0 24px;
+  padding: 0 24px;
 }
 
 .toolbar {
   border: 1px solid var(--theme-border);
-  box-shadow: 1px solid var(--theme-box-shadow-modal);
   margin: 0 auto 24px auto;
   width: 100%;
   border-radius: 8px;
   max-width: 488px;
-  padding: 8px 24px 8px 24px;
+  padding: 8px 24px;
   display: flex;
   overflow: hidden;
   align-items: center;
@@ -30,7 +29,7 @@
   margin-right: 16px;
 
   &:last-child {
-    margin-right: 0px;
+    margin-right: 0;
   }
 }
 
@@ -48,7 +47,7 @@
   color: var(--theme-text);
 
   &:last-child {
-    margin-right: 0px;
+    margin-right: 0;
   }
 
   &:visited {

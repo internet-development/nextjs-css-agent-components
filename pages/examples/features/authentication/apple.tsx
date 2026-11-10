@@ -8,7 +8,8 @@ import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import { FormHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+
+import { FormHeading, FormParagraph } from '@elements/type/forms';
 
 function ExampleAuthentication(props) {
   const [currentUser, setUser] = React.useState<Record<string, any> | null>(props.viewer);
@@ -17,20 +18,12 @@ function ExampleAuthentication(props) {
 
   if (props.viewer) {
     return (
-      <Page
-        title="wireframes.internet.dev ➝ features ➝ authentication ➝ you have a session"
-        description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-        url="https://wireframes.internet.dev/examples/features/authentication/apple"
-      >
+      <Page title="wireframes.internet.dev ➝ features ➝ authentication ➝ you have a session" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication/apple">
         <KeyHeader onInputChange={setKey} value={key} viewer={currentUser} />
         <ThinAppLayout>
           <FormHeading style={{ marginTop: 64 }}>You have a session</FormHeading>
-          <FormParagraph>
-            Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.
-          </FormParagraph>
-          <FormParagraph>
-            By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.
-          </FormParagraph>
+          <FormParagraph>Would you like to sign out? This example demonstrates detecting whether you have a cookie and signing you in if you are the authenticated user.</FormParagraph>
+          <FormParagraph>By signing out, your cookie and session key will be deleted, and you will have to reauthenticate. After clicking "Sign out," you will see the sign-in form again.</FormParagraph>
           <Button
             loading={loading}
             onClick={async () => {
@@ -58,11 +51,7 @@ function ExampleAuthentication(props) {
   }
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ authentication ➝ apple"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/authentication/apple"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ authentication ➝ apple" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/authentication/apple">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <ThinAppLayout>
         <FormHeading style={{ marginTop: 64 }}>Sign in with Apple</FormHeading>

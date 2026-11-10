@@ -36,13 +36,6 @@
   padding: 8px;
 }
 
-.service {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  width: 100%;
-}
-
 .inactive {
   text-decoration: line-through;
   opacity: 0.5;

@@ -1,10 +1,9 @@
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Server from '@common/server';
 import * as Utilities from '@common/utilities';
 
 import ActionItem from '@elements/marks/ActionItem';
-import Cookies from '@modules/cookies';
 import DemoThreads from '@patterns/demos/DemoThreads';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
@@ -15,7 +14,7 @@ import WideAppLayout from '@elements/layouts/WideAppLayout';
 import { FormHeading, FormParagraph } from '@elements/type/forms';
 import { useModals } from '@runtime/modals/ModalContext';
 
-function ExampleEmptyApplicationTemplate(props) {
+function ExampleThreads(props) {
   const modals = useModals();
 
   const [key, setKey] = React.useState<string>(props.sessionKey);
@@ -26,11 +25,7 @@ function ExampleEmptyApplicationTemplate(props) {
   };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ threads"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/threads"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ threads" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/threads">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <WideAppLayout>
         <FormHeading>Example Threads</FormHeading>
@@ -72,7 +67,7 @@ function ExampleEmptyApplicationTemplate(props) {
                   type: 'GENERAL',
                 });
                 if (!response) {
-                  onError('Something went wrong with creating creating a thread');
+                  onError('Something went wrong with creating a thread');
                   return;
                 }
 
@@ -134,4 +129,4 @@ export async function getServerSideProps(context) {
   };
 }
 
-export default ExampleEmptyApplicationTemplate;
+export default ExampleThreads;

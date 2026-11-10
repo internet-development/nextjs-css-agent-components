@@ -8,39 +8,37 @@ import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import Page from '@patterns/chrome/Page';
 import Table from '@components/Table';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 
-import { P } from '@elements/type';
 import { FormHeading, FormParagraph } from '@elements/type/forms';
+
+const TABLE_HEADINGS = [`Stock`, `Price`, `Outstanding Shares`, `P/E`, `Marketcap (USD)`];
 
 function ExampleFixedStockWatchlist(props) {
   const [key, setKey] = React.useState<string>(props.sessionKey);
 
-  const headings = [`Stock`, `Price`, `Outstanding Shares`, `P/E`, `Marketcap (USD)`];
   const data = props.data
-    ? Object.keys(props.data).map((each) => {
-        const stock = props.data[each].quote;
-        return {
-          id: each,
-          data: [
-            <a key={stock.symbol} href={`/examples/features/stocks/${stock.symbol}`} target="_blank">
-              {stock.companyName} ({stock.symbol})
-            </a>,
-            `${Utilities.formatDollars(stock.iexRealtimePrice)}`,
-            `${Number(stock.marketCap / stock.iexRealtimePrice)}`,
-            `${stock.peRatio}`,
-            `${Utilities.formatDollars(stock.marketCap)}`,
-          ],
-        };
-      })
+    ? Object.keys(props.data)
+        .filter((each) => props.data[each] && props.data[each].quote)
+        .map((each) => {
+          const stock = props.data[each].quote;
+          return {
+            id: each,
+            data: [
+              <a key={stock.symbol} href={`/examples/features/stocks/${stock.symbol}`} target="_blank">
+                {stock.companyName} ({stock.symbol})
+              </a>,
+              `${Utilities.formatDollars(stock.iexRealtimePrice)}`,
+              `${Number(stock.marketCap / stock.iexRealtimePrice)}`,
+              `${stock.peRatio}`,
+              `${Utilities.formatDollars(stock.marketCap)}`,
+            ],
+          };
+        })
     : [];
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ stocks ➝ fixed watchlist"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/stocks/fixed-watchlist"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ stocks ➝ fixed watchlist" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/stocks/fixed-watchlist">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <AppLayout>
         <ThinAppLayoutHeader
@@ -57,11 +55,8 @@ function ExampleFixedStockWatchlist(props) {
           }}
         />
         <FormHeading style={{ marginTop: 48 }}>Example watchlist</FormHeading>
-        <FormParagraph>
-          Here is a sample list of stocks accessible through a hardcoded endpoint. If you are authenticated, you can use our API to view this stock watchlist and monitor the stock
-          prices in real time. All prices are sourced from IEX Cloud and are updated live.
-        </FormParagraph>
-        {data && data.length ? <Table data={data} headings={headings} style={{ marginTop: 24 }} /> : null}
+        <FormParagraph>Here is a sample list of stocks accessible through a hardcoded endpoint. If you are authenticated, you can use our API to view this stock watchlist and monitor the stock prices in real time. All prices are sourced from IEX Cloud and are updated live.</FormParagraph>
+        {data && data.length ? <Table data={data} headings={TABLE_HEADINGS} style={{ marginTop: 24 }} /> : null}
       </AppLayout>
       <GlobalModalManager />
     </Page>

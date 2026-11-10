@@ -2,7 +2,7 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const GroupedBubblesChart = ({ data, layout = 'circle' }) => {
-  const d3Container = React.useRef(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
 
   React.useEffect(() => {
@@ -25,7 +25,7 @@ const GroupedBubblesChart = ({ data, layout = 'circle' }) => {
   }, [containerWidth, data, layout]);
 
   const drawChart = (width) => {
-    if (!d3Container.current) return;
+    if (!d3Container.current || !data) return;
 
     d3.select(d3Container.current).selectAll('*').remove();
     const svg = d3.select(d3Container.current).append('svg').attr('width', width).attr('height', 600);
@@ -37,8 +37,9 @@ const GroupedBubblesChart = ({ data, layout = 'circle' }) => {
     let xOffset = margin.left;
     let yOffset = margin.top;
     let groupsPerRow = 0;
+    const total = data.reduce((acc, cur) => acc + cur.count, 0);
 
-    data.forEach((group, index) => {
+    data.forEach((group) => {
       if (groupsPerRow >= 3) {
         xOffset = margin.left;
         yOffset += groupDiameter + 100;
@@ -52,7 +53,6 @@ const GroupedBubblesChart = ({ data, layout = 'circle' }) => {
         const numCols = Math.ceil(Math.sqrt(group.count));
         const numRows = Math.ceil(group.count / numCols);
         const spacing = 2 * fixedCircleRadius + 2; // Space between circles
-        const gridHeight = numRows * spacing;
         let i = 0;
 
         for (let row = 0; row < numRows; row++) {
@@ -113,7 +113,7 @@ const GroupedBubblesChart = ({ data, layout = 'circle' }) => {
         .attr('text-anchor', 'middle')
         .style('fill', 'var(--theme-text)')
         .style('font-size', 'var(--type-scale-fixed-small)')
-        .text(`${((group.count / data.reduce((acc, cur) => acc + cur.count, 0)) * 100).toFixed(1)}%`);
+        .text(`${((group.count / total) * 100).toFixed(1)}%`);
 
       xOffset += groupDiameter + margin.right;
       groupsPerRow++;

@@ -4,17 +4,16 @@ import * as React from 'react';
 import * as Utilities from '@common/utilities';
 
 import Audio from '@elements/icons/Audio';
-import ActionItem from '@elements/marks/ActionItem';
 import Focus from '@elements/icons/Focus';
 import Plus from '@elements/icons/Plus';
 import Globe from '@elements/icons/Globe';
 import Search from '@elements/icons/Search';
 
-export default function DemoSearchComponentOne(props) {
+export default function DemoSearchComponentTwo(props) {
   return (
     <div className={styles.root}>
       <div className={styles.layout}>
-        <div className={styles.containerGradient}>xxxx</div>
+        <div className={styles.containerGradient} aria-hidden="true" />
         <div className={styles.container}>
           <div className={styles.containerInput}>
             <input className={styles.input} placeholder="Ask the web anything" />
@@ -24,10 +23,19 @@ export default function DemoSearchComponentOne(props) {
               </span>
 
               <span
+                aria-label="Search"
                 className={styles.roundButton}
                 onClick={() => {
                   Utilities.onHandleThemeChange();
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    Utilities.onHandleThemeChange();
+                  }
+                }}
+                role="button"
+                tabIndex={0}
               >
                 <Search height="24px" />
               </span>

@@ -4,17 +4,15 @@ import * as React from 'react';
 
 const ArrowLine = ({ start, end }) => {
   const svgRef = React.useRef<SVGSVGElement>(null);
+  const gradientId = React.useId();
 
   const updateArrow = React.useCallback(() => {
-    if (!start.current || !end.current) {
-      return;
-    }
-
-    if (!svgRef.current) {
-      return;
-    }
-
     const svg = svgRef.current;
+
+    if (!start.current || !end.current || !svg) {
+      return;
+    }
+
     const startRect = start.current.getBoundingClientRect();
     const endRect = end.current.getBoundingClientRect();
 
@@ -23,28 +21,16 @@ const ArrowLine = ({ start, end }) => {
     const endX = endRect.left + endRect.width / 2;
     const endY = endRect.top + endRect.height / 2;
 
-    const pathData = `M${startX},${startY} L${endX},${endY}`;
-
-    if (svg) {
-      svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
-      svg.querySelector('path')?.setAttribute('d', pathData);
-    }
+    svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+    svg.querySelector('path')?.setAttribute('d', `M${startX},${startY} L${endX},${endY}`);
   }, [start, end]);
 
   React.useEffect(() => {
+    if (!start.current || !end.current) {
+      return;
+    }
+
     updateArrow();
-
-    const handleResize = () => {
-      updateArrow();
-    };
-
-    const handleComponentUpdate = (mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.type === 'attributes' && (mutation.attributeName === 'style' || mutation.attributeName === 'class')) {
-          updateArrow();
-        }
-      });
-    };
 
     const observerOptions = {
       attributes: true,
@@ -52,28 +38,28 @@ const ArrowLine = ({ start, end }) => {
       subtree: false,
     };
 
-    const observer = new MutationObserver(handleComponentUpdate);
+    const observer = new MutationObserver(updateArrow);
     observer.observe(start.current, observerOptions);
     observer.observe(end.current, observerOptions);
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', updateArrow);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', updateArrow);
     };
   }, [start, end, updateArrow]);
 
   return (
     <svg ref={svgRef} className={styles.arrow}>
       <defs>
-        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="var(--theme-text)" />
           <stop offset="40%" stopColor="var(--theme-border)" />
           <stop offset="100%" stopColor="var(--theme-background)" />
         </linearGradient>
       </defs>
-      <path />
+      <path stroke={`url(#${gradientId})`} />
     </svg>
   );
 };

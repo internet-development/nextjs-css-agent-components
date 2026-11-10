@@ -42,7 +42,7 @@
 
   &:hover {
     background: var(--theme-input-active);
-    box-shadow: var(--theme-button-shadow-hover);
+    box-shadow: var(--theme-box-shadow-button-hover);
     opacity: 0.8;
   }
 }
@@ -64,7 +64,6 @@
 }
 
 .actions {
-  padding-left: 9px;
   max-width: 568px;
   padding-left: 24px;
 }

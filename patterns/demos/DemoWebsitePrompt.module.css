@@ -8,24 +8,19 @@
   width: 100%;
   border: 0;
   margin: 0;
-  padding: 16px 24px 16px 24px;
+  padding: 16px 24px;
   box-sizing: border-box;
   font-size: var(--type-scale-fixed-large);
   background: var(--theme-background);
   border-bottom: 1px solid var(--theme-border);
 
   &:focus {
-    background: var(--theme-background);
     outline: 0;
-    border: 0;
-    margin: 0;
-    padding: 16px 24px 16px 24px;
-    border-bottom: 1px solid var(--theme-border);
   }
 }
 
 .item {
-  padding: 16px 24px 16px 24px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,7 +44,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 8px 8px 8px 8px;
+  padding: 8px;
 }
 
 .square {
@@ -63,7 +58,7 @@
 }
 
 .largeLabel {
-  padding: 4px 8px 4px 8px;
+  padding: 4px 8px;
   font-size: var(--type-scale-fixed-tiny);
   background: var(--theme-border-subdued);
   border-radius: 4px;

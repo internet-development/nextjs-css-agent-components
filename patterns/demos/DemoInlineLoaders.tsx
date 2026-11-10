@@ -63,7 +63,7 @@ function formatElapsed(milliseconds) {
   return `(${minutes}m ${seconds}s)`;
 }
 
-function AgentActivity(props) {
+function AgentActivity() {
   const [state, setState] = React.useState(() => ({
     frames: SPINNERS.map(() => 0),
     dotPhase: 0,

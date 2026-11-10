@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Utilities from '@common/utilities';
 
 import ChartLegend from '@elements/charts/ChartLegend';
 import DemoSystemDataVisualizationSidebar, { VISUALIZATION_OPTIONS } from '@patterns/demos/DemoSystemDataVisualizationSidebar';
@@ -9,7 +8,7 @@ import Page from '@patterns/chrome/Page';
 import TreeChart from '@elements/charts/TreeChart';
 import TwoColumnLayoutFull from '@elements/layouts/TwoColumnLayoutFull';
 
-import { H2, P, Title, Text, SubText } from '@elements/type';
+import { H2, P, Title, Text } from '@elements/type';
 
 const EXAMPLE_DUMMY_DATA = {
   name: 'Webmaster',
@@ -81,20 +80,12 @@ function ExampleSystemDataVisualizationTree(props) {
   const pageStyles = { padding: `64px 24px 55px 22px` };
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ system ➝ data visualization ➝ tree"
-      description="Explore the capabilities of node tree charts in data visualization through this interactive example."
-      url="https://wireframes.internet.dev/examples/system/data-visualization/tree"
-    >
+    <Page title="wireframes.internet.dev ➝ system ➝ data visualization ➝ tree" description="Explore the capabilities of node tree charts in data visualization through this interactive example." url="https://wireframes.internet.dev/examples/system/data-visualization/tree">
       <Navigation />
       <TwoColumnLayoutFull sidebarStyle={{ width: '240px', flexShrink: 0 }} sidebar={<DemoSystemDataVisualizationSidebar active="tree" data={VISUALIZATION_OPTIONS} />}>
         <div style={pageStyles}>
           <H2>Tree</H2>
-          <P style={paragraphStyles}>
-            Node tree diagrams are ideal for visualizing hierarchical data and relationships within a structured format, such as organizational charts, family trees, or software
-            architecture. They clearly display the connections between parent and child nodes, making complex relationships easier to understand at a glance. These diagrams are
-            especially useful for tracking pathways and seeing the flow of information or decision-making processes across multiple levels.
-          </P>
+          <P style={paragraphStyles}>Node tree diagrams are ideal for visualizing hierarchical data and relationships within a structured format, such as organizational charts, family trees, or software architecture. They clearly display the connections between parent and child nodes, making complex relationships easier to understand at a glance. These diagrams are especially useful for tracking pathways and seeing the flow of information or decision-making processes across multiple levels.</P>
         </div>
 
         <div style={infoStyles}>

@@ -16,6 +16,10 @@ export function getOrdinalNumber(n) {
 }
 
 export function getDomainFromEmailWithoutAnySubdomain(email: string): string {
+  if (!email || typeof email !== 'string') {
+    return '';
+  }
+
   const atIndex = email.lastIndexOf('@');
   if (atIndex === -1) {
     return '';
@@ -63,11 +67,13 @@ export function onHandleThemeChange() {
   }
 }
 
+const dollarFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+});
+
 export function formatDollars(value: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(value);
+  return dollarFormatter.format(value);
 }
 
 export function calculatePositionWithGutter(rect, objectWidth, viewportWidth, gutter = 24) {
@@ -167,20 +173,23 @@ export function isEmpty(text: any) {
   return Boolean(!text.trim());
 }
 
+const SLUG_SPECIAL_CHARACTERS = 'æøåàáäâèéëêìíïîòóöôùúüûñçßÿœæŕśńṕẃǵǹḿǘẍźḧ·/_,:;';
+const SLUG_REPLACEMENT_CHARACTERS = 'aoaaaaaeeeeiiiioooouuuuncsyoarsnpwgnmuxzh------';
+const SLUG_SPECIAL_CHARACTERS_RE = new RegExp(SLUG_SPECIAL_CHARACTERS.split('').join('|'), 'g');
+
 export function createSlug(text: any) {
   if (isEmpty(text)) {
     return 'untitled';
   }
 
-  const a = 'æøåàáäâèéëêìíïîòóöôùúüûñçßÿœæŕśńṕẃǵǹḿǘẍźḧ·/_,:;';
-  const b = 'aoaaaaaeeeeiiiioooouuuuncsyoarsnpwgnmuxzh------';
-  const p = new RegExp(a.split('').join('|'), 'g');
+  const a = SLUG_SPECIAL_CHARACTERS;
+  const b = SLUG_REPLACEMENT_CHARACTERS;
 
   return text
     .toString()
     .toLowerCase()
     .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(p, (c) => b.charAt(a.indexOf(c))) // Replace special chars
+    .replace(SLUG_SPECIAL_CHARACTERS_RE, (c) => b.charAt(a.indexOf(c))) // Replace special chars
     .replace(/&/g, '-and-') // Replace & with 'and'
     .replace(/[^\w\-]+/g, '') // Remove all non-word chars
     .replace(/\-\-+/g, '-') // Replace multiple - with single -
@@ -227,8 +236,16 @@ export function debounce<Args extends unknown[]>(fn: (...args: Args) => void, de
     timeoutID = window.setTimeout(run, delay);
   };
 
+  // Runs the pending call immediately, if there is one.
   debounced.flush = () => {
     clearTimeout(timeoutID);
+    run();
+  };
+
+  // Drops the pending call without running it.
+  debounced.cancel = () => {
+    clearTimeout(timeoutID);
+    lastArgs = undefined;
   };
 
   return debounced;

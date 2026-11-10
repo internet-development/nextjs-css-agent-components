@@ -1,24 +1,17 @@
 import * as React from 'react';
 import * as Server from '@common/server';
-import * as Utilities from '@common/utilities';
 
-import Cookies from '@modules/cookies';
 import DemoRequiredEarningsCalculator from '@patterns/demos/DemoRequiredEarningsCalculator';
 import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
 
 function ExampleEarningsRequirementCalculator(props) {
   const [key, setKey] = React.useState<string>(props.sessionKey);
 
   return (
-    <Page
-      title="wireframes.internet.dev ➝ features ➝ earnings requirement calculator"
-      description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites."
-      url="https://wireframes.internet.dev/examples/features/earnings-requirement-calculator"
-    >
+    <Page title="wireframes.internet.dev ➝ features ➝ earnings requirement calculator" description="A lightweight website template to test our design system. You can view this template on GitHub and see how we write websites." url="https://wireframes.internet.dev/examples/features/earnings-requirement-calculator">
       <KeyHeader onInputChange={setKey} value={key} viewer={props.viewer} />
       <ThinAppLayout>
         <DemoRequiredEarningsCalculator />

@@ -64,7 +64,7 @@
 }
 
 .label {
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   font-weight: 600;
   margin-left: 16px;
   text-transform: uppercase;
@@ -73,7 +73,7 @@
 .item {
   border-bottom: 1px solid var(--theme-border);
   display: block;
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   font-weight: 400;
   padding: 12px 16px 12px 32px;
 }
@@ -81,9 +81,9 @@
 .action {
   border-bottom: 1px solid var(--theme-border);
   display: block;
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   font-weight: 600;
-  padding: 12px 16px 12px 16px;
+  padding: 12px 16px;
   text-transform: uppercase;
 }
 
@@ -95,16 +95,16 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
-  padding: 12px 16px 12px 16px;
+  padding: 12px 16px;
 }
 
 .text {
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   font-weight: 400;
 }
 
 .subAction {
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -125,7 +125,7 @@
   border-top: 1px solid var(--theme-border);
   display: flex;
   justify-content: space-between;
-  padding: 0 16px 0 16px;
+  padding: 0 16px;
 }
 
 .blockColFull {
@@ -167,12 +167,12 @@
 
 .letter {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   opacity: 0.4;
 }
 
 .value {
-  font-size: 12px;
+  font-size: var(--type-scale-fixed-tiny);
   line-height: 100%;
   min-width: 10%;
   padding-left: 8px;
@@ -182,7 +182,7 @@
 
 .slide {
   background: var(--theme-background);
-  box-shadow: 0px 1px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 16px rgba(0, 0, 0, 0.1);
   height: 768px;
   width: 480px;
 }

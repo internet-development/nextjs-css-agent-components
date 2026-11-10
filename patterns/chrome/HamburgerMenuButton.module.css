@@ -7,7 +7,6 @@
 .hamburger {
   display: block;
   cursor: pointer;
-  z-index: var(--z-index-high);
   position: relative;
 
   /* (@xBalbinus) Before pseudo-element to make the hamburger button
@@ -40,10 +39,12 @@
   width: 32px;
   height: 8px;
   margin: 8px auto;
-  background: inherit;
   background-color: currentColor;
   color: inherit;
 
-  /* (@xBalbinus) These timings should line up with the color transitioning speed in ThemeManager.tsx */
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, color 0.3s ease-in-out;
+  /* These timings should line up with ANIMATION_MS in HamburgerMenuButton.tsx. */
+  transition:
+    transform 300ms ease-in-out,
+    opacity 300ms ease-in-out,
+    color 300ms ease-in-out;
 }

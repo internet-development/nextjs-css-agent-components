@@ -9,6 +9,12 @@
   flex-shrink: 0;
   width: 24px;
   height: 24px;
+
+  &:has(.input:focus-visible) .figure {
+    box-shadow:
+      0 0 0 1px var(--theme-border),
+      0 0 0 4px var(--theme-input-active);
+  }
 }
 
 .figure {
@@ -39,18 +45,17 @@
   position: absolute;
   outline: none;
   box-shadow: none;
-  visibility: hidden;
   opacity: 0;
-  user-select: none;
+  pointer-events: none;
 }
 
 .right {
   min-width: 10%;
   width: 100%;
-  padding: 0px 0px 0px 12px;
+  padding: 0 0 0 12px;
   line-height: 1.5;
 
   @media (max-width: 768px) {
-    padding: 5px 0px 0px 8px;
+    padding: 5px 0 0 8px;
   }
 }

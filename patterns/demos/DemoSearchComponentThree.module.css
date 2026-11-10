@@ -11,7 +11,7 @@
   align-self: stretch;
   flex-shrink: 0;
   border-right: 1px solid var(--theme-border);
-  padding: 24px 0px 24px 0px;
+  padding: 24px 0;
 }
 
 .item {
@@ -48,18 +48,6 @@
   opacity: 0.6;
 }
 
-.square {
-  width: 24px;
-  height: 24px;
-  margin-right: 16px;
-  border: 1px solid var(--theme-border);
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--type-scale-fixed-small);
-}
-
 .subItem {
   list-style-type: none;
   padding: 0 8px 0 48px;
@@ -70,30 +58,10 @@
   font-size: var(--type-scale-fixed-small);
 }
 
-.subSquare {
-  width: 20px;
-  height: 20px;
-  margin-right: 12px;
-  border: 1px solid var(--theme-border);
-  border-radius: 2px;
-}
-
-.largeSquare {
-  width: 32px;
-  height: 32px;
-  margin-right: 16px;
-  border: 1px solid var(--theme-border);
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--type-scale-fixed-large);
-}
-
 .containerInput {
   position: relative;
   max-width: 768px;
-  margin: 0 auto 0 auto;
+  margin: 0 auto;
 }
 
 .absoluteButton {
@@ -131,10 +99,10 @@
   border: 0;
   outline: 0;
   max-width: 768px;
-  margin: 0 auto 0 auto;
+  margin: 0 auto;
   display: block;
   box-sizing: border-box;
-  padding: 0 24px 0 24px;
+  padding: 0 24px;
   height: 64px;
   font-size: 32px;
   width: 100%;
@@ -181,7 +149,7 @@
 }
 
 .fullName {
-  padding-top: 0px;
+  padding-top: 0;
   font-weight: 600;
   margin-bottom: 1px;
 }

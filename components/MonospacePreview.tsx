@@ -11,7 +11,19 @@ export default function MonospacePreview(props) {
       <div className={styles.title}>
         <span className={styles.left}>{props.title}</span>
         {props.onDelete ? (
-          <span className={styles.right} onClick={props.onDelete}>
+          <span
+            aria-label="Delete"
+            className={styles.right}
+            onClick={props.onDelete}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                props.onDelete(e);
+              }
+            }}
+            role="button"
+            tabIndex={0}
+          >
             <Cross height="12px" />
           </span>
         ) : null}

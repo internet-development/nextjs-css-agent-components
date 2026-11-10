@@ -2,11 +2,12 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const ColumnChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
+  const uid = React.useId().replace(/[^\w-]/g, '');
 
   const drawChart = (width) => {
-    if (!d3Container.current || width <= 0) return;
+    if (!d3Container.current || !props.data || width <= 0) return;
 
     const svg = d3.select(d3Container.current);
     svg.selectAll('*').remove();
@@ -31,17 +32,11 @@ const ColumnChart = (props) => {
     };
 
     Object.entries(colors).forEach(([key, colorRange]) => {
-      const gradient = defs.append('linearGradient').attr('id', `gradient-${key}`).attr('x1', '0%').attr('x2', '0%').attr('y1', '0%').attr('y2', '100%');
+      const gradient = defs.append('linearGradient').attr('id', `${uid}-gradient-${key}`).attr('x1', '0%').attr('x2', '0%').attr('y1', '0%').attr('y2', '100%');
 
       gradient.append('stop').attr('offset', '0%').attr('stop-color', colorRange[0]);
-
       gradient.append('stop').attr('offset', '100%').attr('stop-color', colorRange[1]);
     });
-
-    const colorScale = d3
-      .scaleOrdinal()
-      .domain(['positive', 'neutral', 'negative'])
-      .range(['var(--theme-graph-positive)', 'var(--theme-graph-netural)', 'var(--theme-graph-negative)']);
 
     const maxUpperCI = d3.max(props.data, (d) => d.positive_upper_ci);
     const extraSpaceForLabels = 10;
@@ -59,14 +54,7 @@ const ColumnChart = (props) => {
       .tickSize(-drawWidth)
       .tickFormat((d) => (d >= 0 ? d : ''));
 
-    svg
-      .append('g')
-      .attr('class', 'y-axis')
-      .attr('transform', `translate(${margin.left},0)`)
-      .call(yAxis)
-      .selectAll('text')
-      .style('fill', 'var(--theme-border)')
-      .style('font-size', 'var(--type-scale-fixed-small)');
+    svg.append('g').attr('class', 'y-axis').attr('transform', `translate(${margin.left},0)`).call(yAxis).selectAll('text').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-small)');
 
     svg.selectAll('.y-axis path, .y-axis line').style('stroke', 'var(--theme-border)');
 
@@ -104,7 +92,7 @@ const ColumnChart = (props) => {
         .attr('y', positiveBarY)
         .attr('width', xScale.bandwidth())
         .attr('height', Math.abs(yScale(d.positive) - yScale(0)))
-        .attr('fill', 'url(#gradient-positive)');
+        .attr('fill', `url(#${uid}-gradient-positive)`);
 
       svg
         .append('line')
@@ -121,9 +109,9 @@ const ColumnChart = (props) => {
         .attr('y', neutralBarY)
         .attr('width', xScale.bandwidth())
         .attr('height', Math.abs(yScale(d.neutral) - yScale(0)))
-        .attr('fill', 'url(#gradient-netural)');
+        .attr('fill', `url(#${uid}-gradient-netural)`);
 
-      svg.append('rect').attr('x', barX).attr('y', yScale(0)).attr('width', xScale.bandwidth()).attr('height', negativeBarHeight).attr('fill', 'url(#gradient-negative)');
+      svg.append('rect').attr('x', barX).attr('y', yScale(0)).attr('width', xScale.bandwidth()).attr('height', negativeBarHeight).attr('fill', `url(#${uid}-gradient-negative)`);
 
       svg
         .append('line')
@@ -189,18 +177,20 @@ const ColumnChart = (props) => {
   }
 
   React.useEffect(() => {
-    setContainerWidth(d3Container.current.clientWidth);
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   React.useEffect(() => {
     drawChart(containerWidth);
-  }, [containerWidth, props.data]);
+  }, [containerWidth, props.data, props.height]);
 
   return <svg width={props.width ?? '100%'} height={props.height ?? '400'} ref={d3Container} style={props.style} />;
 };

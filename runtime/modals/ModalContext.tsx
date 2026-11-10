@@ -59,56 +59,74 @@ export function ModalProvider({ children }: ModalProviderProps) {
   const [closingModals, setClosingModals] = React.useState<{ [key: string]: ModalState }>({});
 
   const modalRefs = React.useRef<{ [key: string]: ModalRef | undefined }>({});
+  const activeModalRef = React.useRef<ModalState | null>(null);
+  const timeoutsRef = React.useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const keyCounterRef = React.useRef(0);
 
-  const open = (component, props) => {
-    close();
+  React.useEffect(() => {
+    const timeouts = timeoutsRef.current;
+    return () => {
+      timeouts.forEach((timeout) => clearTimeout(timeout));
+      timeouts.clear();
+    };
+  }, []);
 
-    const key = uniqueModalKey();
+  const close = React.useCallback((key?: string) => {
+    const current = activeModalRef.current;
+    if (!current) return;
+    if (key && current.key !== key) return;
 
-    if (component) {
-      setActiveModal({
-        key,
-        component,
-        props: props || {},
-      });
-    }
-
-    return key;
-  };
-
-  const close = (key?: string) => {
-    if (!activeModal) return;
-    if (key && activeModal.key !== key) return;
-
+    activeModalRef.current = null;
     setActiveModal(null);
-    setClosingModals((prev) => ({ ...prev, [activeModal.key]: activeModal }));
+    setClosingModals((prev) => ({ ...prev, [current.key]: current }));
 
-    const ms = modalRefs.current[activeModal.key]?.getUnmountDelayMS?.() ?? 0;
-    const callback = () => {
+    const removeClosingModal = () => {
       setClosingModals((prev) => {
-        const { [activeModal.key]: _, ...filtered } = prev;
+        const { [current.key]: _, ...filtered } = prev;
         return filtered;
       });
     };
 
-    if (ms) {
-      setTimeout(callback, ms);
-    } else {
-      callback();
+    const ms = modalRefs.current[current.key]?.getUnmountDelayMS?.() ?? 0;
+    if (!ms) {
+      removeClosingModal();
+      return;
     }
-  };
 
-  return <ModalContext.Provider value={{ active: activeModal, closing: closingModals, modalRefs, open, close }}>{children}</ModalContext.Provider>;
+    const timeout = setTimeout(() => {
+      timeoutsRef.current.delete(timeout);
+      removeClosingModal();
+    }, ms);
+    timeoutsRef.current.add(timeout);
+  }, []);
+
+  const open = React.useCallback(
+    (component, props) => {
+      close();
+
+      keyCounterRef.current += 1;
+      const key = `modal-${keyCounterRef.current}`;
+
+      if (component) {
+        const next = { key, component, props: props || {} };
+        activeModalRef.current = next;
+        setActiveModal(next);
+      }
+
+      return key;
+    },
+    [close]
+  );
+
+  const value = React.useMemo(() => ({ active: activeModal, closing: closingModals, modalRefs, open, close }), [activeModal, closingModals, open, close]);
+
+  return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;
 }
 
 export interface ModalHandle {
   open: <P>(component: ModalComponent<P>, props?: P) => string;
   close: (key?: string) => void;
   active: ModalState | null;
-}
-
-function uniqueModalKey(): string {
-  return `modal-${Math.floor(Math.random() * 999999999)}`;
 }
 
 export function useModals(): ModalHandle {

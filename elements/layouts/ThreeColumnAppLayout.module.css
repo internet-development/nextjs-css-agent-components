@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 auto 0 auto;
+  margin: 0 auto;
   max-width: 1248px;
   border-left: 1px solid var(--theme-border);
   border-right: 1px solid var(--theme-border);
@@ -14,8 +14,8 @@
   }
 
   @media (max-width: 768px) {
-    border-left: 0px;
-    border-right: 0px;
+    border-left: 0;
+    border-right: 0;
   }
 }
 
@@ -27,7 +27,7 @@
 
   @media (max-width: 960px) {
     width: 100%;
-    border-right: 0px;
+    border-right: 0;
     align-self: unset;
   }
 }

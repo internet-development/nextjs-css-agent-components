@@ -8,7 +8,7 @@ import OutsideElementEvent from '@runtime/detectors/OutsideElementEvent';
 import { ModalComponent } from '@runtime/modals/ModalContext';
 
 export interface ModalErrorProps {
-  message: any
+  message: any;
 }
 
 const ModalError: ModalComponent<ModalErrorProps> = (props) => {
@@ -22,6 +22,6 @@ const ModalError: ModalComponent<ModalErrorProps> = (props) => {
       </OutsideElementEvent>
     </div>
   );
-}
+};
 
 export default ModalError;

@@ -12,10 +12,6 @@
   transform-style: preserve-3d;
 }
 
-.card.flipped {
-  transform: rotateY(180deg);
-}
-
 .face {
   width: 100%;
   align-self: stretch;
@@ -23,7 +19,7 @@
   background: var(--theme-background);
   color: var(--theme-text);
   border-radius: 8px;
-  box-shadow: 0px 0px 0px 8px var(--theme-border);
+  box-shadow: 0 0 0 8px var(--theme-border);
   position: relative;
   transform-style: preserve-3d;
 

@@ -1,22 +1,26 @@
 import * as d3 from 'd3';
 import * as React from 'react';
 
-const TreeChart = ({ data }) => {
-  const d3Container = React.useRef(null);
-  const [containerWidth, setContainerWidth] = React.useState(0);
-
-  function addPercentages(data) {
-    data.children.forEach((parentNode) => {
-      const totalValue = parentNode.children.reduce((sum, child) => sum + child.value, 0);
-      parentNode.children.forEach((child) => {
-        child.percentage = ((child.value / totalValue) * 100).toFixed(0) + '%';
-      });
-    });
+// Second-level nodes show their share of their parent's total. Computed while drawing
+// instead of mutating the `data` prop during render.
+function getPercentage(node) {
+  if (node.depth !== 2) {
+    return node.data.percentage || '';
   }
 
-  addPercentages(data);
+  const totalValue = node.parent.children.reduce((sum, child) => sum + child.data.value, 0);
+  return ((node.data.value / totalValue) * 100).toFixed(0) + '%';
+}
+
+const TreeChart = ({ data }) => {
+  const d3Container = React.useRef<any>(null);
+  const [containerWidth, setContainerWidth] = React.useState(0);
 
   const drawChart = () => {
+    if (!d3Container.current || !data || containerWidth <= 0) {
+      return;
+    }
+
     d3.select(d3Container.current).selectAll('*').remove();
 
     const margin = { top: 24, right: 568, bottom: 32, left: 104 },
@@ -34,12 +38,9 @@ const TreeChart = ({ data }) => {
     const treemap = d3
       .tree()
       .size([height, width])
-      .separation((a, b) => {
-        return a.parent == b.parent ? 0.5 : 0.5;
-      });
+      .separation(() => 0.5);
 
-    let nodes = d3.hierarchy(data, (d) => d.children);
-    nodes = treemap(nodes);
+    const nodes = treemap(d3.hierarchy(data, (d) => d.children));
 
     svg
       .selectAll('.link')
@@ -77,13 +78,7 @@ const TreeChart = ({ data }) => {
       .style('fill', 'var(--theme-text)')
       .style('font-size', 'var(--type-scale-fixed-tiny)');
 
-    node
-      .append('text')
-      .attr('dy', '.35em')
-      .attr('text-anchor', 'middle')
-      .style('fill', 'var(--theme-text)')
-      .style('font-size', 'var(--type-scale-fixed-tiny)')
-      .text((d) => d.data.percentage || '');
+    node.append('text').attr('dy', '.35em').attr('text-anchor', 'middle').style('fill', 'var(--theme-text)').style('font-size', 'var(--type-scale-fixed-tiny)').text(getPercentage);
   };
 
   React.useEffect(() => {
@@ -99,7 +94,7 @@ const TreeChart = ({ data }) => {
     return () => {
       resizeObserver.disconnect();
     };
-  }, [d3Container.current]);
+  }, []);
 
   React.useEffect(() => {
     drawChart();

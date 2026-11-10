@@ -30,8 +30,29 @@ export default function ActionItem(props) {
     );
   }
 
+  if (props.onClick) {
+    return (
+      <div
+        className={styles.item}
+        onClick={props.onClick}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            props.onClick(e);
+          }
+        }}
+        role="button"
+        style={props.style}
+        tabIndex={0}
+      >
+        <figure className={styles.icon}>{props.icon}</figure>
+        <span className={styles.text}>{props.children}</span>
+      </div>
+    );
+  }
+
   return (
-    <div className={styles.item} onClick={props.onClick} style={props.style}>
+    <div className={styles.item} style={props.style}>
       <figure className={styles.icon}>{props.icon}</figure>
       <span className={styles.text}>{props.children}</span>
     </div>

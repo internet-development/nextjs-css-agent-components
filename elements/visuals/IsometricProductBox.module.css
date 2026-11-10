@@ -74,7 +74,7 @@
 .column {
   width: 50%;
   padding: 24px;
-  font-size: 14px;
+  font-size: var(--type-scale-fixed-small);
   font-weight: 400;
 }
 

@@ -11,7 +11,7 @@ import FormUpload from '@components/FormUpload';
 import MonospacePreview from '@components/MonospacePreview';
 import Table from '@components/Table';
 
-import { FormHeading, FormSubHeading, FormParagraph, InputLabel } from '@elements/type/forms';
+import { FormHeading, FormSubHeading, FormParagraph } from '@elements/type/forms';
 
 export default function DemoSettings(props) {
   const [selected, setSelected] = React.useState<any[]>([]);
@@ -22,10 +22,7 @@ export default function DemoSettings(props) {
       <div className={styles.row}>
         <div className={styles.column}>
           <FormHeading style={{ marginTop: 48 }}>You are not signed in</FormHeading>
-          <FormParagraph>
-            To access this page, you will need to authenticate on the authentication page. Afterwards you will need to assign a Cookie to your browser and revisit this page
-            afterwards.
-          </FormParagraph>
+          <FormParagraph>To access this page, you will need to authenticate on the authentication page. Afterwards you will need to assign a Cookie to your browser and revisit this page afterwards.</FormParagraph>
 
           <div style={{ marginTop: 48 }}>
             <ActionItem icon={`⭢`} href={`/examples/features/authentication/google`} style={{ marginTop: 16 }}>
@@ -47,9 +44,7 @@ export default function DemoSettings(props) {
           <div className={styles.column}>
             <FormHeading style={{ marginTop: 48 }}>Your settings</FormHeading>
             <FormParagraph>Below is an example of a CURL command to update your user settings.</FormParagraph>
-            <FormParagraph>
-              Additionally, you have the option to replace your custom avatar with any desired URL, provided you are familiar with executing this type of request.
-            </FormParagraph>
+            <FormParagraph>Additionally, you have the option to replace your custom avatar with any desired URL, provided you are familiar with executing this type of request.</FormParagraph>
           </div>
         </div>
         <div className={styles.row}>
@@ -159,12 +154,7 @@ export default function DemoSettings(props) {
             isInteractive
             onChange={(each) => {
               Object.keys(each).forEach((id) => {
-                if (!selected.includes(id)) {
-                  setSelected([...selected, id]);
-                  return;
-                }
-
-                setSelected(selected.filter((each) => each !== id));
+                setSelected((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id]));
               });
             }}
             value={selected}
@@ -180,6 +170,7 @@ export default function DemoSettings(props) {
                 if (Utilities.isEmpty(props.sessionKey)) {
                   props.onError('not authenticated');
                   setUploading(false);
+                  return;
                 }
 
                 const response = await Queries.onUserUploadDataS3({ domain: null, file, key: props.sessionKey });
@@ -242,6 +233,7 @@ export default function DemoSettings(props) {
               const response = await Queries.onUserChangePassword({ key: props.sessionKey, password });
               if (!response) {
                 props.onError('failed to change password');
+                return;
               }
 
               window.location.href = '/examples/features/settings';
@@ -277,10 +269,7 @@ export default function DemoSettings(props) {
       <div className={styles.row}>
         <div className={styles.column}>
           <FormHeading style={{ marginTop: 48 }}>End services</FormHeading>
-          <FormParagraph>
-            By clicking the button below, you can end all of your subscriptions to our services. If you have office space with us and you're brave enough to use this template to
-            end your services, you will have to upgrade again to get a desk and you might lose your desk.
-          </FormParagraph>
+          <FormParagraph>By clicking the button below, you can end all of your subscriptions to our services. If you have office space with us and you're brave enough to use this template to end your services, you will have to upgrade again to get a desk and you might lose your desk.</FormParagraph>
           <Button
             onClick={async () => {
               const confirm = window.confirm('Are you sure?');

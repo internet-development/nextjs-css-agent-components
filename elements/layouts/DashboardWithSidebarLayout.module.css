@@ -20,8 +20,4 @@
   width: 100%;
   min-width: 10%;
   align-self: stretch;
-
-  @media (max-width: 768px) {
-    box-shadow: none;
-  }
 }

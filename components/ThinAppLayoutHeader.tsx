@@ -1,4 +1,4 @@
-import styles from '@elements/layouts/ThinAppLayoutHeader.module.css';
+import styles from '@components/ThinAppLayoutHeader.module.css';
 
 import * as React from 'react';
 

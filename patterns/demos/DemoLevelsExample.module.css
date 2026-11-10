@@ -12,11 +12,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 4px 8px 4px;
+  padding: 8px 4px;
 }
 
 .details {
-  margin: 16px 4px 4px 4px;
+  margin: 16px 4px 4px;
   border-radius: 4px;
   background: var(--theme-background);
 }
@@ -34,7 +34,7 @@
   box-shadow: 0 0 0 4px var(--theme-border-subdued);
   font-size: var(--type-scale-fixed-small);
   font-weight: 600;
-  padding: 0 24px 0 24px;
+  padding: 0 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +45,7 @@
 .container {
   max-width: 480px;
   width: 100%;
-  margin: 0 auto 0 auto;
+  margin: 0 auto;
 }
 
 .item {
@@ -59,7 +59,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 16px 16px 0px 16px;
+  padding: 16px 16px 0;
 }
 
 .left {

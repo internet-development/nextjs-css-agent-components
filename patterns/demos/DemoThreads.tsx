@@ -1,7 +1,7 @@
 import styles from '@patterns/demos/DemoThreads.module.css';
 
-import * as Queries from '@common/queries';
 import * as React from 'react';
+import * as Queries from '@common/queries';
 import * as Utilities from '@common/utilities';
 
 import SmallButton from '@elements/marks/SmallButton';
@@ -72,11 +72,20 @@ const ThreadItem = (props) => {
       <div className={styles.left}>
         <div className={styles.top} />
         <div
+          aria-label="Get responses"
           className={styles.symbol}
           style={list.length ? { backgroundColor: `var(--theme-text)`, color: `var(--theme-background)` } : undefined}
           onClick={() => {
             onList({ checkEmptyArrayError: true });
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onList({ checkEmptyArrayError: true });
+            }
+          }}
+          role="button"
+          tabIndex={0}
         >
           {list.length ? `𒆳` : `◈`}
         </div>
@@ -101,16 +110,8 @@ const ThreadItem = (props) => {
               const author = props.viewer && props.viewer.id === each.user_id ? `You` : `Anonymous`;
 
               return (
-                <ThreadItem
-                  author={author}
-                  isLast={index === list.length - 1}
-                  key={each.id}
-                  sessionKey={props.sessionKey}
-                  onError={props.onError}
-                  threadId={each.id}
-                  viewer={props.viewer}
-                >
-                  <div className={styles.byline}>
+                <ThreadItem isLast={index === list.length - 1} key={each.id} sessionKey={props.sessionKey} onError={props.onError} threadId={each.id} viewer={props.viewer}>
+                  <div className={styles.byline} suppressHydrationWarning>
                     {author} ⎯ {Utilities.timeAgo(each.created_at)}
                   </div>
                   <div className={styles.body}>{each.data.plainText}</div>
@@ -135,7 +136,7 @@ export default function DemoThreads(props) {
         const author = props.viewer && props.viewer.id === each.user_id ? `You` : `Anonymous`;
         return (
           <ThreadItem isLast={index === props.data.length - 1} key={each.id} sessionKey={props.sessionKey} onError={props.onError} threadId={each.id} viewer={props.viewer}>
-            <div className={styles.byline}>
+            <div className={styles.byline} suppressHydrationWarning>
               {author} ⎯ {Utilities.timeAgo(each.created_at)}
             </div>
             <div className={styles.body}>{each.data.plainText}</div>

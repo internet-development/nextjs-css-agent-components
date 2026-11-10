@@ -2,8 +2,9 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const DivergingStackedBarChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
+  const uid = React.useId().replace(/[^\w-]/g, '');
 
   const drawChart = (width) => {
     if (!d3Container.current || width <= 0 || !props.data) return;
@@ -37,7 +38,7 @@ const DivergingStackedBarChart = (props) => {
       .ticks(10);
     xAxisGroup.call(xAxis);
 
-    xAxisGroup.selectAll('text').style('font-size', 'var(--type-scale-fixed-small)').style('fill', 'var(--theme-border)').selectAll('line,path').style('stroke', 'red');
+    xAxisGroup.selectAll('text').style('font-size', 'var(--type-scale-fixed-small)').style('fill', 'var(--theme-border)');
     xAxisGroup.selectAll('line,path').style('stroke', 'var(--theme-border)');
 
     const yScale = d3
@@ -58,7 +59,7 @@ const DivergingStackedBarChart = (props) => {
     };
 
     Object.entries(colors).forEach(([key, colorRange]) => {
-      const gradient = defs.append('linearGradient').attr('id', `gradient-${key}`).attr('y1', '0%').attr('y2', '0%').attr('x1', '0%').attr('x2', '100%');
+      const gradient = defs.append('linearGradient').attr('id', `${uid}-gradient-${key}`).attr('y1', '0%').attr('y2', '0%').attr('x1', '0%').attr('x2', '100%');
 
       gradient.append('stop').attr('offset', '0%').attr('stop-color', colorRange[0]);
       gradient.append('stop').attr('offset', '100%').attr('stop-color', colorRange[1]);
@@ -74,7 +75,6 @@ const DivergingStackedBarChart = (props) => {
       .attr('y1', 0)
       .attr('y2', newHeight - margin.bottom - gridLineSpacing)
       .style('stroke', 'var(--theme-border)');
-    g.select('.domain').remove();
 
     g.selectAll('.bar-positive')
       .data(props.data)
@@ -85,7 +85,7 @@ const DivergingStackedBarChart = (props) => {
       .attr('y', (d) => yScale(d.category))
       .attr('width', (d) => Math.abs(xScale(d.positive) - xScale(0)))
       .attr('height', yScale.bandwidth())
-      .attr('fill', 'url(#gradient-reversePositive)')
+      .attr('fill', `url(#${uid}-gradient-reversePositive)`)
       .attr('rx', 2)
       .attr('ry', 2);
 
@@ -120,7 +120,7 @@ const DivergingStackedBarChart = (props) => {
       .attr('x2', (d) => xScale(d.positive_upper_ci))
       .attr('y1', (d) => yScale(d.category) + yScale.bandwidth() / 2 - 5)
       .attr('y2', (d) => yScale(d.category) + yScale.bandwidth() / 2 + 5)
-      .attr('stroke', 'black')
+      .attr('stroke', 'var(--theme-text)')
       .attr('stroke-width', 1);
 
     g.selectAll('.cap-positive-lower-ci')
@@ -144,7 +144,7 @@ const DivergingStackedBarChart = (props) => {
       .attr('y', (d) => yScale(d.category))
       .attr('width', (d) => Math.abs(xScale(d.negative) - xScale(0)))
       .attr('height', yScale.bandwidth())
-      .attr('fill', 'url(#gradient-negative)')
+      .attr('fill', `url(#${uid}-gradient-negative)`)
       .attr('rx', 2)
       .attr('ry', 2);
 
@@ -157,7 +157,7 @@ const DivergingStackedBarChart = (props) => {
       .attr('dy', '.35em')
       .attr('text-anchor', 'start')
       .text((d) => `${d.negative}%`)
-      .style('font-size', '1r4px')
+      .style('font-size', 'var(--type-scale-fixed-small)')
       .attr('fill', 'var(--theme-text)');
 
     // Error bars for negative values
@@ -204,7 +204,7 @@ const DivergingStackedBarChart = (props) => {
       .attr('y', (d) => yScale(d.category))
       .attr('width', (d) => Math.abs(xScale(d.neutral) - xScale(0)))
       .attr('height', yScale.bandwidth())
-      .attr('fill', 'url(#gradient-netural)');
+      .attr('fill', `url(#${uid}-gradient-netural)`);
 
     const fixedXPosition = xScale(0) + 10;
 
@@ -222,14 +222,13 @@ const DivergingStackedBarChart = (props) => {
   };
 
   React.useEffect(() => {
-    if (d3Container.current) {
-      setContainerWidth(d3Container.current.clientWidth);
-    }
-
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

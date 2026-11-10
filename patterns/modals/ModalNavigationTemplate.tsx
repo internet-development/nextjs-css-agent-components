@@ -19,6 +19,16 @@ export interface ModalNavigationTemplateProps {
 const ModalNavigationTemplate: ModalComponent<ModalNavigationTemplateProps> = (props) => {
   const style = Utilities.calculatePositionWithGutterById(props.parentId, MODAL_WIDTH, window.innerWidth, MODAL_GUTTER_OFFSET);
 
+  const onSignOut = () => {
+    const confirm = window.confirm('Are you sure you want to sign out?');
+    if (!confirm) {
+      return;
+    }
+
+    Cookies.remove('sitekey');
+    window.location.reload();
+  };
+
   return (
     <OutsideElementEvent
       className={styles.modal}
@@ -35,15 +45,15 @@ const ModalNavigationTemplate: ModalComponent<ModalNavigationTemplateProps> = (p
       {props.viewer ? (
         <span
           className={styles.item}
-          onClick={() => {
-            const confirm = window.confirm('Are you sure you want to sign out?');
-            if (!confirm) {
-              return;
+          onClick={onSignOut}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              onSignOut();
             }
-
-            Cookies.remove('sitekey');
-            window.location.reload();
           }}
+          role="button"
+          tabIndex={0}
         >
           Sign out
         </span>
@@ -57,7 +67,18 @@ const ModalNavigationTemplate: ModalComponent<ModalNavigationTemplateProps> = (p
           </a>
         </>
       )}
-      <span className={styles.item} onClick={() => Utilities.onHandleThemeChange()}>
+      <span
+        className={styles.item}
+        onClick={() => Utilities.onHandleThemeChange()}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            Utilities.onHandleThemeChange();
+          }
+        }}
+        role="button"
+        tabIndex={0}
+      >
         Rotate Theme
       </span>
       <a href="/examples/features/settings" className={styles.item}>

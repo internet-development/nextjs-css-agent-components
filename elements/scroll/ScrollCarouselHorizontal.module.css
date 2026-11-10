@@ -52,8 +52,6 @@
   &::-webkit-scrollbar {
     width: 20px;
     height: 20px;
-  }
-  &::-webkit-scrollbar {
     background: transparent;
   }
   &::-webkit-scrollbar-track {

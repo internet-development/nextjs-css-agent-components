@@ -27,7 +27,5 @@
 
   @media (max-width: 768px) {
     display: none;
-    max-width: auto;
-    box-shadow: none;
   }
 }

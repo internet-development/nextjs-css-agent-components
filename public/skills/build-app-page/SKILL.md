@@ -170,7 +170,7 @@ import GlobalModalManager from '@runtime/modals/GlobalModalManager';
 import KeyHeader from '@patterns/chrome/KeyHeader';
 import Page from '@patterns/chrome/Page';
 import ThinAppLayout from '@elements/layouts/ThinAppLayout';
-import ThinAppLayoutHeader from '@elements/layouts/ThinAppLayoutHeader';
+import ThinAppLayoutHeader from '@components/ThinAppLayoutHeader';
 
 function ExampleAppPage(props) {
   const [key, setKey] = React.useState<string>(props.sessionKey);
@@ -241,7 +241,7 @@ Copy the matching shape from above (A–E). Replace the placeholder title/descri
 
 From `AGENTS.md`:
 - Import atoms from `@elements/<bucket>/Foo` (icons, type, controls, marks, layouts, sections, scroll, charts, visuals, motion, diagrams, shells)
-- Import molecules from `@components/Foo` (Button, Checkbox, Select, Table, Footer, FormUpload, MonospacePreview, BlockFade, FadeManager, CheckmarkItem, FormChangePassword, FormSettingsPrivacy)
+- Import molecules from `@components/Foo` (Button, Checkbox, Select, Table, Footer, FormUpload, MonospacePreview, BlockFade, FadeManager, CheckmarkItem, FormChangePassword, FormSettingsPrivacy, ThinAppLayoutHeader)
 - Import patterns from `@patterns/<bucket>/Foo` (chrome, modals, demos)
 - Import runtime from `@runtime/<bucket>/Foo` (modals, detectors, testing)
 - Never use `../../` across top-level dirs. Use `./Foo` only for siblings in the same folder.
@@ -304,7 +304,7 @@ Use inline `style={{ marginTop: 16 }}` for one-off spacing. Stick to multiples o
 
 ### Step 9 — `getServerSideProps`
 
-Every page in this repo exports `getServerSideProps`, even when no data is fetched. The empty form is `{ props: {} }`. Match the convention.
+Almost every page in this repo exports `getServerSideProps`, even when no data is fetched (`pages/examples/components/gradient-button.tsx` is the static exception). The empty form is `{ props: {} }`. Match the convention.
 
 For authenticated pages, use:
 ```tsx
@@ -334,7 +334,7 @@ Entry shape:
 }
 ```
 
-The `name` uses ` ➝ ` (Unicode arrow) as a category separator — match existing entries exactly. `internal: true` hides it from public view; `isWIP: true` flags it as work-in-progress.
+The `name` uses ` ➝ ` (Unicode arrow) as a category separator — match existing entries exactly. Always give the entry a `label`: `ModalNavigationV2` renders `label`, so an entry without one shows up as an empty row in the navigation menu. `isWIP: true` renders the WIP marker on the landing-page list. `internal: true` is descriptive metadata only; nothing in the repo currently filters on it.
 
 ### Step 11 — verify
 

@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import Content from '@elements/layouts/Content';
 
-import { H2, H3, H4, Lead, SubLead, P } from '@elements/type';
+import { H3, H4, Lead, SubLead, P } from '@elements/type';
 
 export default function DemoSimpleGrid(props) {
   return (
@@ -18,10 +18,7 @@ export default function DemoSimpleGrid(props) {
         <div className={styles.grid}>
           <div className={styles.contentSection}>
             <H4>Revolution and Revolt</H4>
-            <SubLead style={{ marginTop: `1rem` }}>
-              A study exploring the relationship between literacy levels and the French Revolution of 1789 suggests that literacy may have played a role in the extent and nature of
-              peasant revolts.
-            </SubLead>
+            <SubLead style={{ marginTop: `1rem` }}>A study exploring the relationship between literacy levels and the French Revolution of 1789 suggests that literacy may have played a role in the extent and nature of peasant revolts.</SubLead>
           </div>
           <div className={styles.columnSection}>
             <div className={styles.row}>
@@ -30,10 +27,7 @@ export default function DemoSimpleGrid(props) {
                   <P>
                     <strong>Crime</strong>
                   </P>
-                  <P style={{ marginTop: `1rem` }}>
-                    There is a clear correlation between low literacy rates and higher rates of crime. Individuals with low literacy are less likely to fully understand and follow
-                    laws, leading to a higher likelihood of getting into trouble with the law.
-                  </P>
+                  <P style={{ marginTop: `1rem` }}>There is a clear correlation between low literacy rates and higher rates of crime. Individuals with low literacy are less likely to fully understand and follow laws, leading to a higher likelihood of getting into trouble with the law.</P>
                 </div>
               </div>
               <div className={styles.column}>
@@ -41,10 +35,7 @@ export default function DemoSimpleGrid(props) {
                   <P>
                     <strong>Educational Impact</strong>
                   </P>
-                  <P style={{ marginTop: `1rem` }}>
-                    Low literacy rates can lead to poor academic performance. In the United States, for example, 4 in 5 adults are literate, but literacy rates have not improved
-                    over time, revealing that US schools continue to underperform.
-                  </P>
+                  <P style={{ marginTop: `1rem` }}>Low literacy rates can lead to poor academic performance. In the United States, for example, 4 in 5 adults are literate, but literacy rates have not improved over time, revealing that US schools continue to underperform.</P>
                 </div>
               </div>
               <div className={styles.column}>
@@ -52,10 +43,7 @@ export default function DemoSimpleGrid(props) {
                   <P>
                     <strong>Health Impact</strong>
                   </P>
-                  <P style={{ marginTop: `1rem` }}>
-                    Low literacy can also impact health outcomes. Individuals with low literacy may have limited ability to make important informed decisions, such as understanding
-                    government policies, reading medicine or nutritional labels, and more.
-                  </P>
+                  <P style={{ marginTop: `1rem` }}>Low literacy can also impact health outcomes. Individuals with low literacy may have limited ability to make important informed decisions, such as understanding government policies, reading medicine or nutritional labels, and more.</P>
                 </div>
               </div>
             </div>
@@ -73,10 +61,7 @@ export default function DemoSimpleGrid(props) {
                   <P>
                     <strong>Economic Impact</strong>
                   </P>
-                  <P style={{ marginTop: `1rem` }}>
-                    Lower literacy rates directly correlate to higher unemployment rates, reduced income, and overall impacts on competitiveness on the global stage 1 . Illiteracy
-                    and low levels of literacy can lead to welfare dependency, lower self-esteem, and higher levels of crime.
-                  </P>
+                  <P style={{ marginTop: `1rem` }}>Lower literacy rates directly correlate to higher unemployment rates, reduced income, and overall impacts on competitiveness on the global stage 1 . Illiteracy and low levels of literacy can lead to welfare dependency, lower self-esteem, and higher levels of crime.</P>
                 </div>
               </div>
               <div className={styles.column}>
@@ -84,10 +69,7 @@ export default function DemoSimpleGrid(props) {
                   <P>
                     <strong>Trending Downward</strong>
                   </P>
-                  <P style={{ marginTop: `1rem` }}>
-                    In the fall of 2020, only 37% of kindergarteners in the United States were on track to learn to read, down from 55% a year earlier, and this trend continued
-                    across all elementary-school students.
-                  </P>
+                  <P style={{ marginTop: `1rem` }}>In the fall of 2020, only 37% of kindergarteners in the United States were on track to learn to read, down from 55% a year earlier, and this trend continued across all elementary-school students.</P>
                 </div>
               </div>
             </div>

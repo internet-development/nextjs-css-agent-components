@@ -2,24 +2,28 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const LineBarChart = (props) => {
-  const d3Container = React.useRef<HTMLDivElement>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
   const data = props.data;
 
   const drawChart = () => {
+    if (!d3Container.current || !data || !data.length || containerWidth <= 0) {
+      return;
+    }
+
     const margin = { top: 32, right: 24, bottom: 32, left: 48 },
       width = containerWidth - margin.left - margin.right,
       height = 500 - margin.top - margin.bottom;
 
-    const svg = d3.select(d3Container.current).selectAll('svg').data([null]);
+    const container = d3.select(d3Container.current);
+    container.selectAll('*').remove();
 
-    const svgEnter = svg.enter().append('svg');
-    svgEnter
-      .merge(svg)
+    const svg = container
+      .append('svg')
       .attr('width', width + margin.left + margin.right)
       .attr('height', height + margin.top + margin.bottom);
 
-    const g = svgEnter.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+    const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
 
     const xScale = d3
       .scaleBand()
@@ -39,7 +43,7 @@ const LineBarChart = (props) => {
       .range([height, 0]);
 
     const yAxis = g.append('g').call(d3.axisLeft(yScale));
-    yAxis.selectAll('text').style('fill', 'var(--theme-border)').style('font-size', '16px');
+    yAxis.selectAll('text').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-medium)');
     yAxis.selectAll('path, line').style('stroke', 'var(--theme-border)');
 
     const gridGroup = g.append('g').attr('class', 'grid').call(d3.axisLeft(yScale).tickSize(-width).tickFormat(''));
@@ -47,7 +51,6 @@ const LineBarChart = (props) => {
 
     const xAxis = g.append('g').attr('transform', `translate(0,${height})`).call(d3.axisBottom(xScale));
     xAxis.selectAll('text').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-small)');
-    xAxis.selectAll('.tick line').style('stroke', 'var(--theme-border)');
     xAxis.selectAll('path, line').style('stroke', 'var(--theme-border)');
 
     gridGroup.select('.domain').remove();
@@ -97,9 +100,7 @@ const LineBarChart = (props) => {
   }, []);
 
   React.useEffect(() => {
-    if (containerWidth > 0) {
-      drawChart();
-    }
+    drawChart();
   }, [data, containerWidth]);
 
   return <div ref={d3Container} style={{ width: '100%' }} />;

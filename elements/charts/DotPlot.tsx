@@ -2,7 +2,7 @@ import * as d3 from 'd3';
 import * as React from 'react';
 
 const DotPlot = (props) => {
-  const d3Container = React.useRef<HTMLDivElement | null | any>(null);
+  const d3Container = React.useRef<any>(null);
   const [containerWidth, setContainerWidth] = React.useState(0);
 
   const drawChart = (width) => {
@@ -37,7 +37,7 @@ const DotPlot = (props) => {
     xAxis.selectAll('.tick text').style('fill', 'var(--theme-border)').style('font-size', 'var(--type-scale-fixed-small)');
 
     const helperLinesGroup = svg.append('g');
-    props.data.forEach((d, i) => {
+    props.data.forEach((d) => {
       const yCoordinate = yScale(d.label) + yScale.bandwidth() / 2;
       const xStart = margin.left;
       const xEnd = width - margin.right;
@@ -73,11 +73,13 @@ const DotPlot = (props) => {
   };
 
   React.useEffect(() => {
-    setContainerWidth(d3Container.current.clientWidth);
     const handleResize = () => {
-      setContainerWidth(d3Container.current.clientWidth);
+      if (d3Container.current) {
+        setContainerWidth(d3Container.current.clientWidth);
+      }
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
